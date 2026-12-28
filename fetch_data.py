@@ -45,17 +45,22 @@ def fetch_global_markets():
     return result
 
 def fetch_twse_institutional():
-    """抓取台股大盤三大法人買賣金額 (BFI82U)"""
-    date_str = NOW.strftime("%Y%m%d")
-    url = f"https://www.twse.com.tw/rwd/zh/fund/BFI82U?response=json&dayDate={date_str}"
-    try:
-        res = requests.get(url, timeout=15).json()
-        if res.get("stat") != "OK":
-            return {"status": "non_trading_day_or_not_updated", "data": []}
-        return {"status": "OK", "date": res.get("date"), "data": res.get("data", [])}
-    except Exception as e:
-        print(f"[WARN] TWSE BFI82U 抓取失敗: {e}")
-        return {"status": "error", "data": []}
+    """從今天往回找最多 7 天，抓取最近一個交易日的台股大盤三大法人買賣金額 (BFI82U)"""
+    for days_back in range(7):
+        target_date = (NOW - timedelta(days=days_back)).strftime("%Y%m%d")
+        url = f"https://www.twse.com.tw/rwd/zh/fund/BFI82U?response=json&dayDate={target_date}"
+        try:
+            res = requests.get(url, timeout=15).json()
+            if res.get("stat") == "OK" and res.get("data"):
+                print(f"[INFO] 成功取得 {target_date} 大盤三大法人資料")
+                return {
+                    "status": "OK",
+                    "date": res.get("date", target_date),
+                    "data": res.get("data", []),
+                }
+        except Exception as e:
+            print(f"[WARN] TWSE BFI82U ({target_date}) 抓取失敗: {e}")
+    return {"status": "non_trading_day_or_not_updated", "data": []}
 
 def fetch_twse_sbl(date_str):
     """抓取 TWSE 信用額度總量管制餘額表 (TWT93U)，取得借券賣出與還券數據（單位：張）"""
@@ -67,33 +72,27 @@ def fetch_twse_sbl(date_str):
             return sbl_map
         for row in res.get("data", []):
             code = row[0].strip()
-            # TWSE TWT93U 欄位（單位：股，除以 1000 換算為張）：
-            # row[8] = 借券賣出前日餘額
-            # row[9] = 當日賣出（借券賣出）
-            # row[10] = 當日還券
-            # row[12] = 當日餘額
             try:
+                sbl_prev = int(row[8].replace(",", "")) / 1000.0
                 sbl_sell = int(row[9].replace(",", "")) / 1000.0
                 sbl_return = int(row[10].replace(",", "")) / 1000.0
                 sbl_bal = int(row[12].replace(",", "")) / 1000.0
-                sbl_prev = int(row[8].replace(",", "")) / 1000.0
                 sbl_map[code] = {
-                    "sbl_sell": round(sbl_sell, 1),          # 當日借券賣出(張)
-                    "sbl_return": round(sbl_return, 1),      # 當日還券(張)
-                    "sbl_net_chg": round(sbl_bal - sbl_prev, 1),  # 借券餘額增減(張)
-                    "sbl_balance": round(sbl_bal, 1),        # 借券餘額(張)
+                    "sbl_sell": round(sbl_sell, 1),
+                    "sbl_return": round(sbl_return, 1),
+                    "sbl_net_chg": round(sbl_bal - sbl_prev, 1),
+                    "sbl_balance": round(sbl_bal, 1),
                 }
             except (ValueError, IndexError):
                 continue
     except Exception as e:
-        print(f"[WARN] TWSE TWT93U 抓取失敗: {e}")
+        print(f"[WARN] TWSE TWT93U ({date_str}) 抓取失敗: {e}")
     return sbl_map
 
-def fetch_twse_t86(watch_list=("2330", "3037", "2317", "2308", "2454")):
-    """抓取指定個股三大法人買賣超，並合併借券還券計算外資實質買賣"""
-    date_str = NOW.strftime("%Y%m%d")
-    sbl_data = fetch_twse_sbl(date_str)
-    url = f"https://www.twse.com.tw/rwd/zh/fund/T86?date={date_str}&selectType=ALL&response=json"
+def fetch_twse_t86(target_date, watch_list=("2330", "3037", "2317", "2308", "2454")):
+    """依照指定的最新交易日抓取個股三大法人買賣超，並合併借券還券計算外資實質買賣"""
+    sbl_data = fetch_twse_sbl(target_date)
+    url = f"https://www.twse.com.tw/rwd/zh/fund/T86?date={target_date}&selectType=ALL&response=json"
     stocks = {}
     try:
         res = requests.get(url, timeout=20).json()
@@ -111,8 +110,6 @@ def fetch_twse_t86(watch_list=("2330", "3037", "2317", "2308", "2454")):
                 sbl_net_chg = sbl.get("sbl_net_chg", 0.0)
                 sbl_return = sbl.get("sbl_return", 0.0)
                 sbl_sell = sbl.get("sbl_sell", 0.0)
-
-                # 外資實質買賣 = 外資買賣超 + 借券餘額增減
                 real_foreign = round(foreign_net + sbl_net_chg, 1)
 
                 stocks[code] = {
@@ -126,16 +123,21 @@ def fetch_twse_t86(watch_list=("2330", "3037", "2317", "2308", "2454")):
                     "sbl_net_chg": sbl_net_chg,
                     "real_foreign": real_foreign,
                 }
+        print(f"[INFO] 成功取得 {target_date} 個股籌碼資料，共 {len(stocks)} 檔")
     except Exception as e:
-        print(f"[WARN] TWSE T86 抓取失敗: {e}")
+        print(f"[WARN] TWSE T86 ({target_date}) 抓取失敗: {e}")
     return stocks
 
 def main():
+    macro = fetch_twse_institutional()
+    target_date = macro.get("date") if macro.get("status") == "OK" else NOW.strftime("%Y%m%d")
+    stocks = fetch_twse_t86(target_date)
+
     payload = {
         "updated_at": NOW.strftime("%Y-%m-%d %H:%M:%S CST"),
         "markets": fetch_global_markets(),
-        "twse_macro": fetch_twse_institutional(),
-        "twse_stocks": fetch_twse_t86(),
+        "twse_macro": macro,
+        "twse_stocks": stocks,
     }
     with open("data.json", "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
