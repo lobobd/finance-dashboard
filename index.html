@@ -121,14 +121,14 @@
         <table class="w-full text-sm text-left">
           <thead class="text-xs text-gray-400 uppercase bg-gray-900/60 border-b border-gray-800">
             <tr>
-              <th class="px-4 py-3">代號</th>
-              <th class="px-4 py-3">名稱</th>
-              <th class="px-4 py-3 text-right">外資 (張)</th>
-              <th class="px-4 py-3 text-right">投信 (張)</th>
-              <th class="px-4 py-3 text-right">自營商 (張)</th>
-              <th class="px-4 py-3 text-right">合計 (張)</th>
-              <th class="px-4 py-3 text-center">資券/還券連結</th>
-              <th class="px-4 py-3 text-center">操作</th>
+              <th class="px-3 py-3">代號</th>
+              <th class="px-3 py-3">名稱</th>
+              <th class="px-3 py-3 text-right">外資 (張)</th>
+              <th class="px-3 py-3 text-right">借券增減 (張)</th>
+              <th class="px-3 py-3 text-right">實質外資 (張)</th>
+              <th class="px-3 py-3 text-right">投信 (張)</th>
+              <th class="px-3 py-3 text-center">玩股網</th>
+              <th class="px-3 py-3 text-center">操作</th>
             </tr>
           </thead>
           <tbody id="stocks-tbody" class="divide-y divide-gray-800">
@@ -332,23 +332,28 @@
           `;
         }
 
-        const fmtLot = (v) => `${v > 0 ? '+' : ''}${v.toLocaleString()}`;
+        const fmtLot = (v) => (v === undefined || v === null) ? '--' : `${v > 0 ? '+' : ''}${v.toLocaleString()}`;
+        const sblChg = info.sbl_net_chg ?? 0;
+        const realF = info.real_foreign ?? info.foreign_lots;
+        const sblNote = sblChg < 0 ? ' (還券)' : (sblChg > 0 ? ' (加空)' : '');
+
         return `
           <tr class="hover:bg-gray-800/40 transition">
-            <td class="px-4 py-3 font-mono font-semibold text-white">${code}</td>
-            <td class="px-4 py-3 font-medium text-gray-200">${info.name}</td>
-            <td class="px-4 py-3 text-right font-mono font-semibold ${getColorClass(info.foreign_lots)}">${fmtLot(info.foreign_lots)}</td>
-            <td class="px-4 py-3 text-right font-mono ${getColorClass(info.trust_lots)}">${fmtLot(info.trust_lots)}</td>
-            <td class="px-4 py-3 text-right font-mono ${getColorClass(info.dealer_lots)}">${fmtLot(info.dealer_lots)}</td>
-            <td class="px-4 py-3 text-right font-mono font-semibold ${getColorClass(info.total_lots)}">${fmtLot(info.total_lots)}</td>
-            <td class="px-4 py-3 text-center">
-              <a href="${wantgooUrl}" target="_blank" class="text-xs text-blue-400 hover:underline">查看資券 ↗</a>
+            <td class="px-3 py-3 font-mono font-semibold text-white">${code}</td>
+            <td class="px-3 py-3 font-medium text-gray-200">${info.name}</td>
+            <td class="px-3 py-3 text-right font-mono font-semibold ${getColorClass(info.foreign_lots)}">${fmtLot(info.foreign_lots)}</td>
+            <td class="px-3 py-3 text-right font-mono ${sblChg < 0 ? 'text-amber-400' : 'text-gray-300'}">${fmtLot(sblChg)}${sblNote}</td>
+            <td class="px-3 py-3 text-right font-mono font-bold ${getColorClass(realF)}">${fmtLot(realF)}</td>
+            <td class="px-3 py-3 text-right font-mono ${getColorClass(info.trust_lots)}">${fmtLot(info.trust_lots)}</td>
+            <td class="px-3 py-3 text-center">
+              <a href="${wantgooUrl}" target="_blank" class="text-xs text-blue-400 hover:underline">資券 ↗</a>
             </td>
-            <td class="px-4 py-3 text-center">
+            <td class="px-3 py-3 text-center">
               <button onclick="removeStock('${code}')" class="text-xs text-gray-500 hover:text-red-400">移除</button>
             </td>
           </tr>
         `;
+
       }).join('');
     }
 
