@@ -110,7 +110,7 @@ def fetch_twse_t86(target_date, watch_list=("2330", "3037", "2317", "2308", "245
                 sbl_net_chg = sbl.get("sbl_net_chg", 0.0)
                 sbl_return = sbl.get("sbl_return", 0.0)
                 sbl_sell = sbl.get("sbl_sell", 0.0)
-                real_foreign = round(foreign_net + sbl_net_chg, 1)
+                real_foreign = round(foreign_net - sbl_net_chg, 1)
 
                 stocks[code] = {
                     "name": row[1].strip(),
