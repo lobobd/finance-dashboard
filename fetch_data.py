@@ -6,15 +6,14 @@ import yfinance as yf
 TW_TZ = timezone(timedelta(hours=8))
 NOW = datetime.now(TW_TZ)
 
-# 1. 全球資產、匯率、美債與期指對照表
 SYMBOLS = {
     "USD/TWD": "TWD=X",
     "JPY/TWD": "JPYTWD=X",
-    "US6M": "^IRX",     # 美國短債近似參考
-    "US2Y": "2YY=F",    # 2年期美債殖利率期貨
+    "US6M": "^IRX",
+    "US2Y": "2YY=F",
     "US5Y": "^FVX",
     "US10Y": "^TNX",
-    "US20Y": "^TYX",    # 20-30年期長債參考
+    "US20Y": "^TYX",
     "GOLD": "GC=F",
     "OIL": "CL=F",
     "VIX": "^VIX",
@@ -58,9 +57,42 @@ def fetch_twse_institutional():
         print(f"[WARN] TWSE BFI82U 抓取失敗: {e}")
         return {"status": "error", "data": []}
 
+def fetch_twse_sbl(date_str):
+    """抓取 TWSE 信用額度總量管制餘額表 (TWT93U)，取得借券賣出與還券數據（單位：張）"""
+    url = f"https://www.twse.com.tw/rwd/zh/marginTrading/TWT93U?date={date_str}&response=json"
+    sbl_map = {}
+    try:
+        res = requests.get(url, timeout=20).json()
+        if res.get("stat") != "OK":
+            return sbl_map
+        for row in res.get("data", []):
+            code = row[0].strip()
+            # TWSE TWT93U 欄位（單位：股，除以 1000 換算為張）：
+            # row[8] = 借券賣出前日餘額
+            # row[9] = 當日賣出（借券賣出）
+            # row[10] = 當日還券
+            # row[12] = 當日餘額
+            try:
+                sbl_sell = int(row[9].replace(",", "")) / 1000.0
+                sbl_return = int(row[10].replace(",", "")) / 1000.0
+                sbl_bal = int(row[12].replace(",", "")) / 1000.0
+                sbl_prev = int(row[8].replace(",", "")) / 1000.0
+                sbl_map[code] = {
+                    "sbl_sell": round(sbl_sell, 1),          # 當日借券賣出(張)
+                    "sbl_return": round(sbl_return, 1),      # 當日還券(張)
+                    "sbl_net_chg": round(sbl_bal - sbl_prev, 1),  # 借券餘額增減(張)
+                    "sbl_balance": round(sbl_bal, 1),        # 借券餘額(張)
+                }
+            except (ValueError, IndexError):
+                continue
+    except Exception as e:
+        print(f"[WARN] TWSE TWT93U 抓取失敗: {e}")
+    return sbl_map
+
 def fetch_twse_t86(watch_list=("2330", "3037", "2317", "2308", "2454")):
-    """抓取指定個股三大法人買賣超股數並換算為張 (T86)"""
+    """抓取指定個股三大法人買賣超，並合併借券還券計算外資實質買賣"""
     date_str = NOW.strftime("%Y%m%d")
+    sbl_data = fetch_twse_sbl(date_str)
     url = f"https://www.twse.com.tw/rwd/zh/fund/T86?date={date_str}&selectType=ALL&response=json"
     stocks = {}
     try:
@@ -70,17 +102,29 @@ def fetch_twse_t86(watch_list=("2330", "3037", "2317", "2308", "2454")):
         for row in res.get("data", []):
             code = row[0].strip()
             if code in watch_list:
-                # 避免重複加總：直接分別取外陸資與外資自營商合併（單位：股 -> 除以 1000 為張）
-                foreign_net = int(row[4].replace(",", "")) + int(row[7].replace(",", ""))
-                trust_net = int(row[10].replace(",", ""))
-                dealer_net = int(row[11].replace(",", ""))
-                total_net = int(row[-1].replace(",", ""))
+                foreign_net = (int(row[4].replace(",", "")) + int(row[7].replace(",", ""))) / 1000.0
+                trust_net = int(row[10].replace(",", "")) / 1000.0
+                dealer_net = int(row[11].replace(",", "")) / 1000.0
+                total_net = int(row[-1].replace(",", "")) / 1000.0
+
+                sbl = sbl_data.get(code, {})
+                sbl_net_chg = sbl.get("sbl_net_chg", 0.0)
+                sbl_return = sbl.get("sbl_return", 0.0)
+                sbl_sell = sbl.get("sbl_sell", 0.0)
+
+                # 外資實質買賣 = 外資買賣超 + 借券餘額增減
+                real_foreign = round(foreign_net + sbl_net_chg, 1)
+
                 stocks[code] = {
                     "name": row[1].strip(),
-                    "foreign_lots": round(foreign_net / 1000, 1),
-                    "trust_lots": round(trust_net / 1000, 1),
-                    "dealer_lots": round(dealer_net / 1000, 1),
-                    "total_lots": round(total_net / 1000, 1),
+                    "foreign_lots": round(foreign_net, 1),
+                    "trust_lots": round(trust_net, 1),
+                    "dealer_lots": round(dealer_net, 1),
+                    "total_lots": round(total_net, 1),
+                    "sbl_sell": sbl_sell,
+                    "sbl_return": sbl_return,
+                    "sbl_net_chg": sbl_net_chg,
+                    "real_foreign": real_foreign,
                 }
     except Exception as e:
         print(f"[WARN] TWSE T86 抓取失敗: {e}")
