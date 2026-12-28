@@ -134,7 +134,7 @@ def fetch_trust_streak(target_date_str, watch_list):
         streaks[code] = count * direction  # 正數=連買天數，負數=連賣天數
     return streaks
 
-    def fetch_twse_t86(target_date, watch_list=("2330", "3037", "2317", "2308", "2454", "2059", "3008", "2383", "2368")):
+def fetch_twse_t86(target_date, watch_list=("2330", "3037", "2317", "2308", "2454", "2059", "3008", "2383", "2368")):
     """抓取指定交易日個股三大法人買賣超，合併借券還券與投信連續買賣天數"""
     sbl_data = fetch_twse_sbl(target_date)
     trust_streaks = fetch_trust_streak(target_date, watch_list)
