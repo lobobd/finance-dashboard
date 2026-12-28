@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-29 02:08:50 CST",
+  "updated_at": "2026-12-29 02:15:05 CST",
   "markets": {
     "USD/TWD": {
-      "price": 33.056,
-      "change_pct": 0.01
+      "price": 33.055,
+      "change_pct": 0.0
     },
     "JPY/TWD": {
       "price": 0.201,
@@ -15,31 +15,31 @@
     },
     "US5Y": {
       "price": 4.88,
-      "change_pct": 0.27
+      "change_pct": 0.31
     },
     "US10Y": {
       "price": 5.04,
-      "change_pct": 0.24
+      "change_pct": 0.28
     },
     "US20Y": {
       "price": 5.45,
-      "change_pct": 0.26
+      "change_pct": 0.28
     },
     "GOLD": {
-      "price": 3601.8,
-      "change_pct": -1.23
+      "price": 3598.4,
+      "change_pct": -1.32
     },
     "OIL": {
-      "price": 79.8,
-      "change_pct": -1.4
+      "price": 79.99,
+      "change_pct": -1.16
     },
     "VIX": {
-      "price": 15.89,
-      "change_pct": 7.22
+      "price": 15.86,
+      "change_pct": 7.02
     },
     "BTC": {
-      "price": 48484.75,
-      "change_pct": -1.53
+      "price": 48501.71,
+      "change_pct": -1.49
     },
     "NIKKEI": {
       "price": 60245.04,
@@ -50,29 +50,123 @@
       "change_pct": 0.44
     },
     "TSM": {
-      "price": 344.06,
-      "change_pct": -1.16
+      "price": 344.18,
+      "change_pct": -1.13
     },
     "NVDA": {
-      "price": 140.18,
-      "change_pct": -1.16
+      "price": 140.24,
+      "change_pct": -1.12
     },
     "SOX": {
-      "price": 9665.59,
-      "change_pct": -0.8
+      "price": 9670.53,
+      "change_pct": -0.75
     },
     "NQmain": {
-      "price": 28051.0,
-      "change_pct": -0.78
+      "price": 28056.75,
+      "change_pct": -0.76
     },
     "ESmain": {
-      "price": 7465.5,
-      "change_pct": -0.38
+      "price": 7464.5,
+      "change_pct": -0.4
     }
   },
   "twse_macro": {
-    "status": "non_trading_day_or_not_updated",
-    "data": []
+    "status": "OK",
+    "date": "20261228",
+    "data": [
+      [
+        "自營商(自行買賣)",
+        "3,363,083,280",
+        "3,710,074,827",
+        "-346,991,547"
+      ],
+      [
+        "自營商(避險)",
+        "2,114,690,221",
+        "2,395,280,333",
+        "-280,590,112"
+      ],
+      [
+        "投信",
+        "36,280,516,600",
+        "33,936,378,746",
+        "2,344,137,854"
+      ],
+      [
+        "外資及陸資(不含外資自營商)",
+        "211,731,384,630",
+        "210,025,233,442",
+        "1,706,151,188"
+      ],
+      [
+        "外資自營商",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "合計",
+        "253,489,674,731",
+        "250,066,967,348",
+        "3,422,707,383"
+      ]
+    ]
   },
-  "twse_stocks": {}
+  "twse_stocks": {
+    "3037": {
+      "name": "欣興",
+      "foreign_lots": 626.9,
+      "trust_lots": 1064.9,
+      "dealer_lots": -40.9,
+      "total_lots": 1650.9,
+      "sbl_sell": 53.0,
+      "sbl_return": 0.0,
+      "sbl_net_chg": 53.0,
+      "real_foreign": 679.9
+    },
+    "2317": {
+      "name": "鴻海",
+      "foreign_lots": 2318.4,
+      "trust_lots": -1898.5,
+      "dealer_lots": 254.1,
+      "total_lots": 674.1,
+      "sbl_sell": 330.0,
+      "sbl_return": 17.0,
+      "sbl_net_chg": 313.0,
+      "real_foreign": 2631.4
+    },
+    "2330": {
+      "name": "台積電",
+      "foreign_lots": -805.7,
+      "trust_lots": 919.1,
+      "dealer_lots": 75.2,
+      "total_lots": 188.6,
+      "sbl_sell": 84.0,
+      "sbl_return": 22.0,
+      "sbl_net_chg": 62.0,
+      "real_foreign": -743.7
+    },
+    "2454": {
+      "name": "聯發科",
+      "foreign_lots": -41.0,
+      "trust_lots": -60.9,
+      "dealer_lots": 29.4,
+      "total_lots": -72.5,
+      "sbl_sell": 69.0,
+      "sbl_return": 0.0,
+      "sbl_net_chg": 69.0,
+      "real_foreign": 28.0
+    },
+    "2308": {
+      "name": "台達電",
+      "foreign_lots": -898.8,
+      "trust_lots": -95.0,
+      "dealer_lots": 20.5,
+      "total_lots": -973.3,
+      "sbl_sell": 17.0,
+      "sbl_return": 4.0,
+      "sbl_net_chg": 13.0,
+      "real_foreign": -885.8
+    }
+  }
 }
