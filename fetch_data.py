@@ -142,3 +142,6 @@ def fetch_technicals(tech_list=("2330", "3037", "2317", "2308", "2454", "2059", 
             print(f"[WARN] {code} 技術指標計算失敗: {e}")
     print(f"[INFO] 成功計算 KD/MACD 指標，共 {len(tech_map)} 檔")
     return tech_map
+
+if __name__ == "__main__":
+    main()
