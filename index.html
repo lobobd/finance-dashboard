@@ -123,13 +123,14 @@
             <tr>
               <th class="px-3 py-3">代號</th>
               <th class="px-3 py-3">名稱</th>
+              <th class="px-3 py-3 text-right">收盤 / 漲跌</th>
               <th class="px-3 py-3 text-right">外資 (張)</th>
               <th class="px-3 py-3 text-right">借券增減 (張)</th>
               <th class="px-3 py-3 text-right">實質外資 (張)</th>
               <th class="px-3 py-3 text-right">投信 (張)</th>
               <th class="px-3 py-3 text-center">玩股網</th>
               <th class="px-3 py-3 text-center">操作</th>
-            </tr>
+          </tr>
           </thead>
           <tbody id="stocks-tbody" class="divide-y divide-gray-800">
             <!-- JS 動態渲染 -->
@@ -322,6 +323,7 @@
               <td class="px-4 py-3 text-right text-gray-500">--</td>
               <td class="px-4 py-3 text-right text-gray-500">--</td>
               <td class="px-4 py-3 text-right text-gray-500">--</td>
+              <td class="px-3 py-3 text-right text-gray-500">--</td>
               <td class="px-4 py-3 text-center">
                 <a href="${wantgooUrl}" target="_blank" class="text-xs text-blue-400 hover:underline">查看資券 ↗</a>
               </td>
@@ -333,24 +335,33 @@
         }
 
         const fmtLot = (v) => (v === undefined || v === null) ? '--' : `${v > 0 ? '+' : ''}${v.toLocaleString()}`;
+        const makeStreakBadge = (streak) => {
+          if (!streak) return '';
+          return streak > 0
+            ? `<span class="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-red-500/20 text-red-400">連買${streak}</span>`
+            : `<span class="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400">連賣${Math.abs(streak)}</span>`;
+        };
+
         const sblChg = info.sbl_net_chg ?? 0;
         const realF = info.real_foreign ?? info.foreign_lots;
         const sblNote = sblChg < 0 ? ' (還券)' : (sblChg > 0 ? ' (加空)' : '');
-        const streak = info.trust_streak ?? 0;
-        const streakBadge = streak > 0
-          ? `<span class="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-red-500/20 text-red-400">連買${streak}</span>`
-          : (streak < 0
-            ? `<span class="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400">連賣${Math.abs(streak)}</span>`
-            : '');
+
+        const realFBadge = makeStreakBadge(info.real_foreign_streak ?? 0);
+        const trustBadge = makeStreakBadge(info.trust_streak ?? 0);
+
+        const closeHtml = (info.close !== undefined && info.close !== null)
+          ? `<div class="font-semibold text-white">${info.close}</div><div class="text-[11px] ${getColorClass(info.change_pct)}">${formatPct(info.change_pct)}</div>`
+          : `<span class="text-gray-500">--</span>`;
         
         return `
           <tr class="hover:bg-gray-800/40 transition">
             <td class="px-3 py-3 font-mono font-semibold text-white">${code}</td>
             <td class="px-3 py-3 font-medium text-gray-200">${info.name}</td>
+            <td class="px-3 py-3 text-right font-mono leading-tight">${closeHtml}</td>
             <td class="px-3 py-3 text-right font-mono font-semibold ${getColorClass(info.foreign_lots)}">${fmtLot(info.foreign_lots)}</td>
             <td class="px-3 py-3 text-right font-mono ${sblChg < 0 ? 'text-amber-400' : 'text-gray-300'}">${fmtLot(sblChg)}${sblNote}</td>
-            <td class="px-3 py-3 text-right font-mono font-bold ${getColorClass(realF)}">${fmtLot(realF)}</td>
-            <td class="px-3 py-3 text-right font-mono ${getColorClass(info.trust_lots)}">${fmtLot(info.trust_lots)}${streakBadge}</td>
+            <td class="px-3 py-3 text-right font-mono font-bold ${getColorClass(realF)}">${fmtLot(realF)}${realFBadge}</td>
+            <td class="px-3 py-3 text-right font-mono ${getColorClass(info.trust_lots)}">${fmtLot(info.trust_lots)}${trustBadge}</td>
             <td class="px-3 py-3 text-center">
               <a href="${wantgooUrl}" target="_blank" class="text-xs text-blue-400 hover:underline">資券 ↗</a>
             </td>
