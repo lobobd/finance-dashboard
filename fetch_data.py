@@ -107,4 +107,38 @@ def fetch_technicals(tech_list=("2330", "3037", "2317", "2308", "2454", "2059", 
     for code in tech_list:
         try:
             df = yf.Ticker(f"{code}.TW").history(period="6mo")
+            if len(df) < 35:
+                continue
+            close = df["Close"]
+            high = df["High"]
+            low = df["Low"]
 
+            # KD (9, 3, 3)
+            low_9 = low.rolling(window=9).min()
+            high_9 = high.rolling(window=9).max()
+            rsv = (close - low_9) / (high_9 - low_9) * 100
+            rsv = rsv.fillna(50.0)
+
+            k_val, d_val = 50.0, 50.0
+            for r in rsv:
+                k_val = (2 / 3) * k_val + (1 / 3) * r
+                d_val = (2 / 3) * d_val + (1 / 3) * k_val
+
+            # MACD (12, 26, 9)
+            ema12 = close.ewm(span=12, adjust=False).mean()
+            ema26 = close.ewm(span=26, adjust=False).mean()
+            dif = ema12 - ema26
+            macd = dif.ewm(span=9, adjust=False).mean()
+            osc = dif - macd
+
+            tech_map[code] = {
+                "k": round(float(k_val), 1),
+                "d": round(float(d_val), 1),
+                "dif": round(float(dif.iloc[-1]), 2),
+                "macd": round(float(macd.iloc[-1]), 2),
+                "osc": round(float(osc.iloc[-1]), 2),
+            }
+        except Exception as e:
+            print(f"[WARN] {code} 技術指標計算失敗: {e}")
+    print(f"[INFO] 成功計算 KD/MACD 指標，共 {len(tech_map)} 檔")
+    return tech_map
