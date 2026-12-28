@@ -124,6 +124,7 @@
               <th class="px-3 py-3">代號</th>
               <th class="px-3 py-3">名稱</th>
               <th class="px-3 py-3 text-right">收盤 / 漲跌</th>
+              <th class="px-3 py-3 text-right">KD / MACD</th>
               <th class="px-3 py-3 text-right">外資 (張)</th>
               <th class="px-3 py-3 text-right">借券增減 (張)</th>
               <th class="px-3 py-3 text-right">實質外資 (張)</th>
@@ -304,6 +305,11 @@
       const tbody = document.getElementById('stocks-tbody');
       const watchlist = getWatchlist();
       const stockMap = (globalData && globalData.twse_stocks) ? globalData.twse_stocks : {};
+      const techHtml = info.tech
+        ? `<div class="text-xs font-mono text-gray-200">K:${info.tech.k} D:${info.tech.d}</div>
+           <div class="text-[11px] font-mono ${info.tech.osc >= 0 ? 'up-text' : 'down-text'}">OSC:${info.tech.osc >= 0 ? '+' : ''}${info.tech.osc}</div>`
+        : `<span class="text-gray-500 text-xs">--</span>`;
+
 
       if (watchlist.length === 0) {
         tbody.innerHTML = `<tr><td colspan="8" class="px-4 py-6 text-center text-gray-500">尚未加入任何自選股</td></tr>`;
@@ -358,6 +364,7 @@
             <td class="px-3 py-3 font-mono font-semibold text-white">${code}</td>
             <td class="px-3 py-3 font-medium text-gray-200">${info.name}</td>
             <td class="px-3 py-3 text-right font-mono leading-tight">${closeHtml}</td>
+            <td class="px-3 py-3 text-right leading-tight">${techHtml}</td>
             <td class="px-3 py-3 text-right font-mono font-semibold ${getColorClass(info.foreign_lots)}">${fmtLot(info.foreign_lots)}</td>
             <td class="px-3 py-3 text-right font-mono ${sblChg < 0 ? 'text-amber-400' : 'text-gray-300'}">${fmtLot(sblChg)}${sblNote}</td>
             <td class="px-3 py-3 text-right font-mono font-bold ${getColorClass(realF)}">${fmtLot(realF)}${realFBadge}</td>
