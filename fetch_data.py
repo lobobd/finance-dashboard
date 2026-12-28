@@ -106,4 +106,5 @@ def fetch_technicals(tech_list=("2330", "3037", "2317", "2308", "2454", "2059", 
     tech_map = {}
     for code in tech_list:
         try:
-            df = yf.Ticker(f"{code}.TW").history(period="
+            df = yf.Ticker(f"{code}.TW").history(period="6mo")
+
