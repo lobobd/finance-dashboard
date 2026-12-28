@@ -89,10 +89,10 @@ def fetch_twse_sbl(date_str):
         print(f"[WARN] TWSE TWT93U ({date_str}) 抓取失敗: {e}")
     return sbl_map
 
-def fetch_trust_streak(target_date_str, watch_list):
-    """往回抓最多 15 個交易日的 T86，計算每檔股票的投信連買/連賣天數"""
+def fetch_trust_streak(target_date_str):
+    """往回抓最多 15 個交易日的 T86，計算全市場所有上市股的投信連買/連賣天數"""
     base_dt = datetime.strptime(target_date_str, "%Y%m%d")
-    history = {code: [] for code in watch_list}
+    history = {}
     trading_days_found = 0
 
     for days_back in range(25):
@@ -105,39 +105,37 @@ def fetch_trust_streak(target_date_str, watch_list):
             if res.get("stat") != "OK" or not res.get("data"):
                 continue
             trading_days_found += 1
-            day_map = {}
             for row in res.get("data", []):
                 code = row[0].strip()
-                if code in watch_list:
-                    day_map[code] = int(row[10].replace(",", "")) / 1000.0
-            for code in watch_list:
-                history[code].append(day_map.get(code, 0.0))
+                # 只留純數字的上市股票代號（排除部分權證）
+                if not code.isdigit() or len(code) > 5:
+                    continue
+                trust_net = int(row[10].replace(",", "")) / 1000.0
+                if code not in history:
+                    history[code] = []
+                history[code].append(trust_net)
         except Exception as e:
             print(f"[WARN] TWSE T86 streak ({d_str}) 抓取失敗: {e}")
 
     streaks = {}
     for code, vals in history.items():
-        if not vals:
+        if not vals or vals[0] == 0:
             streaks[code] = 0
             continue
-        first = vals[0]
-        if first == 0:
-            streaks[code] = 0
-            continue
-        direction = 1 if first > 0 else -1
+        direction = 1 if vals[0] > 0 else -1
         count = 0
         for v in vals:
             if (direction == 1 and v > 0) or (direction == -1 and v < 0):
                 count += 1
             else:
                 break
-        streaks[code] = count * direction  # 正數=連買天數，負數=連賣天數
+        streaks[code] = count * direction
     return streaks
 
-def fetch_twse_t86(target_date, watch_list=("2330", "3037", "2317", "2308", "2454", "2059", "3008", "2383", "2368")):
-    """抓取指定交易日個股三大法人買賣超，合併借券還券與投信連續買賣天數"""
+def fetch_twse_t86(target_date):
+    """抓取指定交易日全市場上市股三大法人買賣超，合併借券還券與投信連續買賣天數"""
     sbl_data = fetch_twse_sbl(target_date)
-    trust_streaks = fetch_trust_streak(target_date, watch_list)
+    trust_streaks = fetch_trust_streak(target_date)
     url = f"https://www.twse.com.tw/rwd/zh/fund/T86?date={target_date}&selectType=ALL&response=json"
     stocks = {}
     try:
@@ -146,33 +144,33 @@ def fetch_twse_t86(target_date, watch_list=("2330", "3037", "2317", "2308", "245
             return stocks
         for row in res.get("data", []):
             code = row[0].strip()
-            if code in watch_list:
-                foreign_net = (int(row[4].replace(",", "")) + int(row[7].replace(",", ""))) / 1000.0
-                trust_net = int(row[10].replace(",", "")) / 1000.0
-                dealer_net = int(row[11].replace(",", "")) / 1000.0
-                total_net = int(row[-1].replace(",", "")) / 1000.0
+            if not code.isdigit() or len(code) > 5:
+                continue
 
-                sbl = sbl_data.get(code, {})
-                sbl_net_chg = sbl.get("sbl_net_chg", 0.0)
-                sbl_return = sbl.get("sbl_return", 0.0)
-                sbl_sell = sbl.get("sbl_sell", 0.0)
+            foreign_net = (int(row[4].replace(",", "")) + int(row[7].replace(",", ""))) / 1000.0
+            trust_net = int(row[10].replace(",", "")) / 1000.0
+            dealer_net = int(row[11].replace(",", "")) / 1000.0
+            total_net = int(row[-1].replace(",", "")) / 1000.0
 
-                # 正確公式：實質外資 = 外資買賣超 - 借券賣出餘額增減
-                real_foreign = round(foreign_net - sbl_net_chg, 1)
+            sbl = sbl_data.get(code, {})
+            sbl_net_chg = sbl.get("sbl_net_chg", 0.0)
+            sbl_return = sbl.get("sbl_return", 0.0)
+            sbl_sell = sbl.get("sbl_sell", 0.0)
+            real_foreign = round(foreign_net - sbl_net_chg, 1)
 
-                stocks[code] = {
-                    "name": row[1].strip(),
-                    "foreign_lots": round(foreign_net, 1),
-                    "trust_lots": round(trust_net, 1),
-                    "trust_streak": trust_streaks.get(code, 0),
-                    "dealer_lots": round(dealer_net, 1),
-                    "total_lots": round(total_net, 1),
-                    "sbl_sell": sbl_sell,
-                    "sbl_return": sbl_return,
-                    "sbl_net_chg": sbl_net_chg,
-                    "real_foreign": real_foreign,
-                }
-        print(f"[INFO] 成功取得 {target_date} 個股籌碼資料，共 {len(stocks)} 檔")
+            stocks[code] = {
+                "name": row[1].strip(),
+                "foreign_lots": round(foreign_net, 1),
+                "trust_lots": round(trust_net, 1),
+                "trust_streak": trust_streaks.get(code, 0),
+                "dealer_lots": round(dealer_net, 1),
+                "total_lots": round(total_net, 1),
+                "sbl_sell": sbl_sell,
+                "sbl_return": sbl_return,
+                "sbl_net_chg": sbl_net_chg,
+                "real_foreign": real_foreign,
+            }
+        print(f"[INFO] 成功取得 {target_date} 全市場籌碼資料，共 {len(stocks)} 檔")
     except Exception as e:
         print(f"[WARN] TWSE T86 ({target_date}) 抓取失敗: {e}")
     return stocks
