@@ -62,178 +62,48 @@ def fetch_twse_institutional():
             print(f"[WARN] TWSE BFI82U ({target_date}) 抓取失敗: {e}")
     return {"status": "non_trading_day_or_not_updated", "data": []}
 
-def fetch_twse_prices():
-    """抓取 TWSE 全市場上市個股日收盤價與漲跌 (STOCK_DAY_ALL)"""
-    url = "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY_ALL?response=json"
+def fetch_twse_prices(target_date):
+    """改用 TWSE MI_INDEX 抓取指定交易日全市場上市個股收盤價與漲跌"""
+    url = f"https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date={target_date}&type=ALLBUT0999&response=json"
     price_map = {}
     try:
         res = requests.get(url, timeout=20).json()
         if res.get("stat") != "OK":
             return price_map
-        for row in res.get("data", []):
-            code = row[0].strip()
-            if not code.isdigit() or len(code) > 5:
-                continue
-            try:
-                close_str = row[7].replace(",", "").strip()
-                chg_str = row[8].replace(",", "").replace("+", "").replace("X", "").strip()
-                if not close_str or close_str == "--":
-                    continue
-                close = float(close_str)
-                chg = float(chg_str) if chg_str else 0.0
-                prev_close = close - chg
-                pct = (chg / prev_close * 100) if prev_close > 0 else 0.0
-                price_map[code] = {
-                    "close": round(close, 2),
-                    "change": round(chg, 2),
-                    "change_pct": round(pct, 2),
-                }
-            except (ValueError, IndexError):
-                continue
-        print(f"[INFO] 成功取得全市場收盤價資料，共 {len(price_map)} 檔")
+        for tbl in res.get("tables", []):
+            if "每日收盤行情" in tbl.get("title", ""):
+                for row in tbl.get("data", []):
+                    code = row[0].strip()
+                    if not code.isdigit() or len(code) > 5:
+                        continue
+                    try:
+                        close_str = row[8].replace(",", "").strip()
+                        if not close_str or close_str == "--":
+                            continue
+                        close = float(close_str)
+                        sign_raw = row[9]
+                        diff_str = row[10].replace(",", "").strip()
+                        diff = float(diff_str) if diff_str and diff_str != "--" else 0.0
+                        if "-" in sign_raw:
+                            diff = -diff
+                        prev = close - diff
+                        pct = (diff / prev * 100) if prev > 0 else 0.0
+                        price_map[code] = {
+                            "close": round(close, 2),
+                            "change": round(diff, 2),
+                            "change_pct": round(pct, 2),
+                        }
+                    except (ValueError, IndexError):
+                        continue
+                break
+        print(f"[INFO] 成功取得 {target_date} 全市場收盤價，共 {len(price_map)} 檔")
     except Exception as e:
-        print(f"[WARN] TWSE STOCK_DAY_ALL 抓取失敗: {e}")
+        print(f"[WARN] TWSE MI_INDEX ({target_date}) 抓取失敗: {e}")
     return price_map
 
-def fetch_twse_sbl(date_str):
-    """抓取 TWSE 信用額度總量管制餘額表 (TWT93U)，取得借券賣出與還券數據（單位：張）"""
-    url = f"https://www.twse.com.tw/rwd/zh/marginTrading/TWT93U?date={date_str}&response=json"
-    sbl_map = {}
-    try:
-        res = requests.get(url, timeout=20).json()
-        if res.get("stat") != "OK":
-            return sbl_map
-        for row in res.get("data", []):
-            code = row[0].strip()
-            try:
-                sbl_prev = int(row[8].replace(",", "")) / 1000.0
-                sbl_sell = int(row[9].replace(",", "")) / 1000.0
-                sbl_return = int(row[10].replace(",", "")) / 1000.0
-                sbl_bal = int(row[12].replace(",", "")) / 1000.0
-                sbl_map[code] = {
-                    "sbl_sell": round(sbl_sell, 1),
-                    "sbl_return": round(sbl_return, 1),
-                    "sbl_net_chg": round(sbl_bal - sbl_prev, 1),
-                    "sbl_balance": round(sbl_bal, 1),
-                }
-            except (ValueError, IndexError):
-                continue
-    except Exception as e:
-        print(f"[WARN] TWSE TWT93U ({date_str}) 抓取失敗: {e}")
-    return sbl_map
-
-def calc_streak(vals):
-    if not vals or vals[0] == 0:
-        return 0
-    direction = 1 if vals[0] > 0 else -1
-    count = 0
-    for v in vals:
-        if (direction == 1 and v > 0) or (direction == -1 and v < 0):
-            count += 1
-        else:
-            break
-    return count * direction
-
-def fetch_streaks(target_date_str):
-    """往回抓最多 15 個交易日，同時計算全市場『投信』與『實質外資』的連買/連賣天數"""
-    base_dt = datetime.strptime(target_date_str, "%Y%m%d")
-    trust_hist = {}
-    real_f_hist = {}
-    trading_days_found = 0
-
-    for days_back in range(25):
-        if trading_days_found >= 15:
-            break
-        d_str = (base_dt - timedelta(days=days_back)).strftime("%Y%m%d")
-        url = f"https://www.twse.com.tw/rwd/zh/fund/T86?date={d_str}&selectType=ALL&response=json"
+def fetch_technicals(tech_list=("2330", "3037", "2317", "2308", "2454", "2059", "3008", "2383", "2368")):
+    """透過 yfinance 計算指定個股的 KD(9,3,3) 與 MACD(12,26,9)"""
+    tech_map = {}
+    for code in tech_list:
         try:
-            res = requests.get(url, timeout=15).json()
-            if res.get("stat") != "OK" or not res.get("data"):
-                continue
-            trading_days_found += 1
-            sbl_day = fetch_twse_sbl(d_str)
-
-            for row in res.get("data", []):
-                code = row[0].strip()
-                if not code.isdigit() or len(code) > 5:
-                    continue
-                trust_net = int(row[10].replace(",", "")) / 1000.0
-                foreign_net = (int(row[4].replace(",", "")) + int(row[7].replace(",", ""))) / 1000.0
-                sbl_chg = sbl_day.get(code, {}).get("sbl_net_chg", 0.0)
-                real_f = foreign_net - sbl_chg
-
-                trust_hist.setdefault(code, []).append(trust_net)
-                real_f_hist.setdefault(code, []).append(real_f)
-        except Exception as e:
-            print(f"[WARN] TWSE streak ({d_str}) 抓取失敗: {e}")
-
-    trust_streaks = {code: calc_streak(vals) for code, vals in trust_hist.items()}
-    real_f_streaks = {code: calc_streak(vals) for code, vals in real_f_hist.items()}
-    return trust_streaks, real_f_streaks
-
-def fetch_twse_t86(target_date):
-    """抓取全市場上市股三大法人、借券還券、連續買賣天數與當日收盤漲跌"""
-    sbl_data = fetch_twse_sbl(target_date)
-    price_data = fetch_twse_prices()
-    trust_streaks, real_f_streaks = fetch_streaks(target_date)
-    url = f"https://www.twse.com.tw/rwd/zh/fund/T86?date={target_date}&selectType=ALL&response=json"
-    stocks = {}
-    try:
-        res = requests.get(url, timeout=20).json()
-        if res.get("stat") != "OK":
-            return stocks
-        for row in res.get("data", []):
-            code = row[0].strip()
-            if not code.isdigit() or len(code) > 5:
-                continue
-
-            foreign_net = (int(row[4].replace(",", "")) + int(row[7].replace(",", ""))) / 1000.0
-            trust_net = int(row[10].replace(",", "")) / 1000.0
-            dealer_net = int(row[11].replace(",", "")) / 1000.0
-            total_net = int(row[-1].replace(",", "")) / 1000.0
-
-            sbl = sbl_data.get(code, {})
-            sbl_net_chg = sbl.get("sbl_net_chg", 0.0)
-            sbl_return = sbl.get("sbl_return", 0.0)
-            sbl_sell = sbl.get("sbl_sell", 0.0)
-            real_foreign = round(foreign_net - sbl_net_chg, 1)
-
-            p = price_data.get(code, {})
-
-            stocks[code] = {
-                "name": row[1].strip(),
-                "close": p.get("close"),
-                "change_pct": p.get("change_pct"),
-                "foreign_lots": round(foreign_net, 1),
-                "trust_lots": round(trust_net, 1),
-                "trust_streak": trust_streaks.get(code, 0),
-                "dealer_lots": round(dealer_net, 1),
-                "total_lots": round(total_net, 1),
-                "sbl_sell": sbl_sell,
-                "sbl_return": sbl_return,
-                "sbl_net_chg": sbl_net_chg,
-                "real_foreign": real_foreign,
-                "real_foreign_streak": real_f_streaks.get(code, 0),
-            }
-        print(f"[INFO] 成功取得 {target_date} 全市場籌碼資料，共 {len(stocks)} 檔")
-    except Exception as e:
-        print(f"[WARN] TWSE T86 ({target_date}) 抓取失敗: {e}")
-    return stocks
-
-def main():
-    macro = fetch_twse_institutional()
-    target_date = macro.get("date") if macro.get("status") == "OK" else NOW.strftime("%Y%m%d")
-    stocks = fetch_twse_t86(target_date)
-
-    payload = {
-        "updated_at": NOW.strftime("%Y-%m-%d %H:%M:%S CST"),
-        "markets": fetch_global_markets(),
-        "twse_macro": macro,
-        "twse_stocks": stocks,
-    }
-    with open("data.json", "w", encoding="utf-8") as f:
-        json.dump(payload, f, ensure_ascii=False, indent=2)
-    print("data.json 更新完成:", payload["updated_at"])
-
-if __name__ == "__main__":
-    main()
+            df = yf.Ticker(f"{code}.TW").history(period="
