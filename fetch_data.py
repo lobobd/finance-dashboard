@@ -62,6 +62,39 @@ def fetch_twse_institutional():
             print(f"[WARN] TWSE BFI82U ({target_date}) 抓取失敗: {e}")
     return {"status": "non_trading_day_or_not_updated", "data": []}
 
+def fetch_twse_prices():
+    """抓取 TWSE 全市場上市個股日收盤價與漲跌 (STOCK_DAY_ALL)"""
+    url = "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY_ALL?response=json"
+    price_map = {}
+    try:
+        res = requests.get(url, timeout=20).json()
+        if res.get("stat") != "OK":
+            return price_map
+        for row in res.get("data", []):
+            code = row[0].strip()
+            if not code.isdigit() or len(code) > 5:
+                continue
+            try:
+                close_str = row[7].replace(",", "").strip()
+                chg_str = row[8].replace(",", "").replace("+", "").replace("X", "").strip()
+                if not close_str or close_str == "--":
+                    continue
+                close = float(close_str)
+                chg = float(chg_str) if chg_str else 0.0
+                prev_close = close - chg
+                pct = (chg / prev_close * 100) if prev_close > 0 else 0.0
+                price_map[code] = {
+                    "close": round(close, 2),
+                    "change": round(chg, 2),
+                    "change_pct": round(pct, 2),
+                }
+            except (ValueError, IndexError):
+                continue
+        print(f"[INFO] 成功取得全市場收盤價資料，共 {len(price_map)} 檔")
+    except Exception as e:
+        print(f"[WARN] TWSE STOCK_DAY_ALL 抓取失敗: {e}")
+    return price_map
+
 def fetch_twse_sbl(date_str):
     """抓取 TWSE 信用額度總量管制餘額表 (TWT93U)，取得借券賣出與還券數據（單位：張）"""
     url = f"https://www.twse.com.tw/rwd/zh/marginTrading/TWT93U?date={date_str}&response=json"
@@ -89,10 +122,23 @@ def fetch_twse_sbl(date_str):
         print(f"[WARN] TWSE TWT93U ({date_str}) 抓取失敗: {e}")
     return sbl_map
 
-def fetch_trust_streak(target_date_str):
-    """往回抓最多 15 個交易日的 T86，計算全市場所有上市股的投信連買/連賣天數"""
+def calc_streak(vals):
+    if not vals or vals[0] == 0:
+        return 0
+    direction = 1 if vals[0] > 0 else -1
+    count = 0
+    for v in vals:
+        if (direction == 1 and v > 0) or (direction == -1 and v < 0):
+            count += 1
+        else:
+            break
+    return count * direction
+
+def fetch_streaks(target_date_str):
+    """往回抓最多 15 個交易日，同時計算全市場『投信』與『實質外資』的連買/連賣天數"""
     base_dt = datetime.strptime(target_date_str, "%Y%m%d")
-    history = {}
+    trust_hist = {}
+    real_f_hist = {}
     trading_days_found = 0
 
     for days_back in range(25):
@@ -105,37 +151,31 @@ def fetch_trust_streak(target_date_str):
             if res.get("stat") != "OK" or not res.get("data"):
                 continue
             trading_days_found += 1
+            sbl_day = fetch_twse_sbl(d_str)
+
             for row in res.get("data", []):
                 code = row[0].strip()
-                # 只留純數字的上市股票代號（排除部分權證）
                 if not code.isdigit() or len(code) > 5:
                     continue
                 trust_net = int(row[10].replace(",", "")) / 1000.0
-                if code not in history:
-                    history[code] = []
-                history[code].append(trust_net)
-        except Exception as e:
-            print(f"[WARN] TWSE T86 streak ({d_str}) 抓取失敗: {e}")
+                foreign_net = (int(row[4].replace(",", "")) + int(row[7].replace(",", ""))) / 1000.0
+                sbl_chg = sbl_day.get(code, {}).get("sbl_net_chg", 0.0)
+                real_f = foreign_net - sbl_chg
 
-    streaks = {}
-    for code, vals in history.items():
-        if not vals or vals[0] == 0:
-            streaks[code] = 0
-            continue
-        direction = 1 if vals[0] > 0 else -1
-        count = 0
-        for v in vals:
-            if (direction == 1 and v > 0) or (direction == -1 and v < 0):
-                count += 1
-            else:
-                break
-        streaks[code] = count * direction
-    return streaks
+                trust_hist.setdefault(code, []).append(trust_net)
+                real_f_hist.setdefault(code, []).append(real_f)
+        except Exception as e:
+            print(f"[WARN] TWSE streak ({d_str}) 抓取失敗: {e}")
+
+    trust_streaks = {code: calc_streak(vals) for code, vals in trust_hist.items()}
+    real_f_streaks = {code: calc_streak(vals) for code, vals in real_f_hist.items()}
+    return trust_streaks, real_f_streaks
 
 def fetch_twse_t86(target_date):
-    """抓取指定交易日全市場上市股三大法人買賣超，合併借券還券與投信連續買賣天數"""
+    """抓取全市場上市股三大法人、借券還券、連續買賣天數與當日收盤漲跌"""
     sbl_data = fetch_twse_sbl(target_date)
-    trust_streaks = fetch_trust_streak(target_date)
+    price_data = fetch_twse_prices()
+    trust_streaks, real_f_streaks = fetch_streaks(target_date)
     url = f"https://www.twse.com.tw/rwd/zh/fund/T86?date={target_date}&selectType=ALL&response=json"
     stocks = {}
     try:
@@ -158,8 +198,12 @@ def fetch_twse_t86(target_date):
             sbl_sell = sbl.get("sbl_sell", 0.0)
             real_foreign = round(foreign_net - sbl_net_chg, 1)
 
+            p = price_data.get(code, {})
+
             stocks[code] = {
                 "name": row[1].strip(),
+                "close": p.get("close"),
+                "change_pct": p.get("change_pct"),
                 "foreign_lots": round(foreign_net, 1),
                 "trust_lots": round(trust_net, 1),
                 "trust_streak": trust_streaks.get(code, 0),
@@ -169,6 +213,7 @@ def fetch_twse_t86(target_date):
                 "sbl_return": sbl_return,
                 "sbl_net_chg": sbl_net_chg,
                 "real_foreign": real_foreign,
+                "real_foreign_streak": real_f_streaks.get(code, 0),
             }
         print(f"[INFO] 成功取得 {target_date} 全市場籌碼資料，共 {len(stocks)} 檔")
     except Exception as e:
