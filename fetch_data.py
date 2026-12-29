@@ -2,6 +2,8 @@ import json
 from datetime import datetime, timezone, timedelta
 import requests
 import yfinance as yf
+import xml.etree.ElementTree as ET
+from urllib.parse import quote
 
 TW_TZ = timezone(timedelta(hours=8))
 NOW = datetime.now(TW_TZ)
@@ -280,6 +282,47 @@ def fetch_twse_t86(target_date):
         print(f"[WARN] TWSE T86 ({target_date}) 抓取失敗: {e}")
     return stocks
 
+def fetch_news(limit_per_cat=6):
+    """透過 Google News RSS 抓取最新財經與科技新聞（免 API Key）"""
+    queries = {
+        "finance": "台股 OR 美股 OR 財經 OR 外資",
+        "tech": "半導體 OR 輝達 OR AI OR 台積電",
+    }
+    news_items = []
+    seen_titles = set()
+
+    for category, q in queries.items():
+        url = f"https://news.google.com/rss/search?q={quote(q)}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"
+        try:
+            res = requests.get(url, timeout=15)
+            if res.status_code != 200:
+                continue
+            root = ET.fromstring(res.content)
+            count = 0
+            for item in root.findall("./channel/item"):
+                title = (item.findtext("title") or "").strip()
+                link = (item.findtext("link") or "").strip()
+                pub_date = (item.findtext("pubDate") or "").strip()
+                source = (item.findtext("source") or "").strip()
+
+                if not title or title in seen_titles:
+                    continue
+                seen_titles.add(title)
+                news_items.append({
+                    "category": category,
+                    "title": title,
+                    "source": source,
+                    "pub_date": pub_date,
+                    "link": link,
+                })
+                count += 1
+                if count >= limit_per_cat:
+                    break
+        except Exception as e:
+            print(f"[WARN] 新聞抓取失敗 ({category}): {e}")
+    print(f"[INFO] 成功取得新聞，共 {len(news_items)} 則")
+    return news_items
+
 def main():
     macro = fetch_twse_institutional()
     target_date = macro.get("date") if macro.get("status") == "OK" else NOW.strftime("%Y%m%d")
@@ -291,6 +334,7 @@ def main():
         "markets": fetch_global_markets(),
         "twse_macro": macro,
         "twse_stocks": stocks,
+        "news": fetch_news(),
     }
     with open("data.json", "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
