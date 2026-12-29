@@ -38,29 +38,31 @@
     body.us-color .down-bg { background-color: rgba(239, 68, 68, 0.15); color: #f87171; }
   </style>
 </head>
-<body class="tw-color min-h-screen p-4 md:p-6">
-  <div class="max-w-7xl mx-auto space-y-6">
+<body class="tw-color min-h-screen p-3 sm:p-4 md:p-6">
+  <div class="max-w-7xl mx-auto space-y-5 md:space-y-6">
 
     <!-- Header -->
-    <header class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 border-b border-gray-800 pb-4">
+    <header class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 border-b border-gray-800 pb-4">
       <div>
-        <h1 class="text-2xl font-bold tracking-tight text-white">全球金融與台股外資籌碼監控</h1>
-        <p class="text-sm text-gray-300 mt-1">
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-white">全球金融與台股外資籌碼監控</h1>
+        <p class="text-xs sm:text-sm text-gray-300 mt-1 leading-relaxed">
           資料狀態：<span id="data-status" class="text-yellow-400">正在讀取 data.json...</span>
-          ｜ 爬蟲執行時間：<span id="updated-at" class="text-gray-100 font-mono text-sm">--</span>
+          <span class="hidden sm:inline"> ｜ </span><br class="sm:hidden" />
+          爬蟲執行時間：<span id="updated-at" class="text-gray-100 font-mono text-xs sm:text-sm">--</span>
         </p>
       </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <button id="toggle-color-btn" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-gray-800 hover:bg-gray-700 border border-gray-700 transition">
-          目前：台股紅漲綠跌（點此切換）
+      <!-- 手機版 2x2 整齊排列，電腦版橫向排列 -->
+      <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
+        <button id="toggle-color-btn" class="px-2.5 sm:px-3 py-2 sm:py-1.5 text-xs font-medium rounded-lg bg-gray-800 hover:bg-gray-700 border border-gray-700 transition text-center">
+          紅漲綠跌（切換）
         </button>
-        <button id="reload-btn" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-blue-600 hover:bg-blue-500 text-white transition">
-          重新讀取 data.json
+        <button id="reload-btn" class="px-2.5 sm:px-3 py-2 sm:py-1.5 text-xs font-medium rounded-lg bg-blue-600 hover:bg-blue-500 text-white transition text-center">
+          重讀 data.json
         </button>
-        <button id="live-btn" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white transition">
-          ⚡ 即時更新全球報價
+        <button id="live-btn" class="px-2.5 sm:px-3 py-2 sm:py-1.5 text-xs font-medium rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white transition text-center">
+          ⚡ 即時報價＋新聞
         </button>
-        <button id="hard-reload-btn" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-amber-600 hover:bg-amber-500 text-white transition" title="強制重新載入最新網頁版面">
+        <button id="hard-reload-btn" class="px-2.5 sm:px-3 py-2 sm:py-1.5 text-xs font-medium rounded-lg bg-amber-600 hover:bg-amber-500 text-white transition text-center" title="強制重新載入最新網頁版面">
           🔄 強制重整網頁
         </button>
       </div>
@@ -71,38 +73,38 @@
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
         <div>
           <div class="flex flex-wrap items-center gap-2">
-            <h2 class="text-lg font-semibold text-white">1. 外匯走勢（USD/TWD、JPY/TWD）</h2>
+            <h2 class="text-base sm:text-lg font-semibold text-white">1. 外匯走勢（USD/TWD、JPY/TWD）</h2>
             <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">近即時 / 延遲</span>
           </div>
-          <span id="forex-date" class="text-sm text-gray-200 font-mono inline-block mt-1">資料日期：--</span>
+          <span id="forex-date" class="text-xs sm:text-sm text-gray-200 font-mono inline-block mt-1">資料日期：--</span>
         </div>
         <div class="flex gap-3 text-xs">
           <a href="https://invest.cnyes.com/forex/detail/USDTWD/history" target="_blank" class="text-blue-400 hover:underline">鉅亨網 USD/TWD ↗</a>
           <a href="https://invest.cnyes.com/forex/detail/JPYTWD/history#fixed" target="_blank" class="text-blue-400 hover:underline">鉅亨網 JPY/TWD ↗</a>
         </div>
       </div>
-      <div id="forex-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div id="forex-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
         <!-- JS 動態渲染 -->
       </div>
     </section>
 
     <!-- 2. 台股大盤三大法人買賣超 -->
-    <section class="bg-[#111827] border border-gray-800 rounded-xl p-5">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+    <section class="bg-[#111827] border border-gray-800 rounded-xl p-3.5 sm:p-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 mb-3 sm:mb-4">
         <div class="flex flex-wrap items-center gap-2">
-          <h2 class="text-lg font-semibold text-white">2. 台股大盤三大法人買賣超（當日）</h2>
+          <h2 class="text-base sm:text-lg font-semibold text-white">2. 台股大盤三大法人買賣超（當日）</h2>
           <span class="text-xs px-2 py-0.5 rounded-full bg-gray-700/60 text-gray-300 border border-gray-600/40">盤後結算</span>
         </div>
-        <span id="twse-date" class="text-sm text-gray-200 font-mono">資料日期：--</span>
+        <span id="twse-date" class="text-xs sm:text-sm text-gray-200 font-mono">資料日期：--</span>
       </div>
       <div class="overflow-x-auto">
-        <table class="w-full text-sm text-left">
-          <thead class="text-xs text-gray-400 uppercase bg-gray-900/60 border-b border-gray-800">
+        <table class="w-full text-xs sm:text-sm text-left">
+          <thead class="text-[11px] sm:text-xs text-gray-400 uppercase bg-gray-900/60 border-b border-gray-800">
             <tr>
-              <th class="px-4 py-3">單位名稱</th>
-              <th class="px-4 py-3 text-right">買進金額 (億)</th>
-              <th class="px-4 py-3 text-right">賣出金額 (億)</th>
-              <th class="px-4 py-3 text-right">買賣差額 (億)</th>
+              <th class="px-2 sm:px-4 py-2.5 sm:py-3">單位名稱</th>
+              <th class="hidden sm:table-cell px-4 py-3 text-right">買進金額 (億)</th>
+              <th class="hidden sm:table-cell px-4 py-3 text-right">賣出金額 (億)</th>
+              <th class="px-2 sm:px-4 py-2.5 sm:py-3 text-right">買賣差額 (億)</th>
             </tr>
           </thead>
           <tbody id="macro-tbody" class="divide-y divide-gray-800">
@@ -112,33 +114,35 @@
       </div>
     </section>
 
-    <!-- 3. 自選股三大法人籌碼表（支援動態增刪） -->
-    <section class="bg-[#111827] border border-gray-800 rounded-xl p-5">
+    <!-- 3. 自選股三大法人籌碼表（電腦表格 / 手機專屬卡片） -->
+    <section class="bg-[#111827] border border-gray-800 rounded-xl p-3.5 sm:p-5">
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
         <div>
           <div class="flex flex-wrap items-center gap-2">
-            <h2 class="text-lg font-semibold text-white">3. 自選個股外資與三大法人動向</h2>
+            <h2 class="text-base sm:text-lg font-semibold text-white">3. 自選個股外資與三大法人動向</h2>
             <span class="text-xs px-2 py-0.5 rounded-full bg-gray-700/60 text-gray-300 border border-gray-600/40">盤後結算</span>
           </div>
           <p class="text-xs text-gray-400 mt-1">
-            <span id="stocks-date" class="font-mono text-sm text-gray-200">資料日期：--</span>
-            ｜ 點擊「玩股網」可進一步核對資券變化（清單自動儲存於本機）
+            <span id="stocks-date" class="font-mono text-xs sm:text-sm text-gray-200">資料日期：--</span>
+            <span class="hidden sm:inline"> ｜ 點擊「玩股網」可進一步核對資券變化（清單自動儲存於本機）</span>
           </p>
         </div>
-        <form id="add-stock-form" class="flex items-center gap-2">
+        <form id="add-stock-form" class="flex items-center gap-2 w-full md:w-auto">
           <input
             type="text"
             id="stock-code-input"
             placeholder="輸入代號如 2330"
-            class="px-3 py-1.5 text-sm rounded-lg bg-gray-900 border border-gray-700 text-white focus:outline-none focus:border-blue-500 w-36"
+            class="px-3 py-1.5 text-sm rounded-lg bg-gray-900 border border-gray-700 text-white focus:outline-none focus:border-blue-500 flex-1 md:w-36"
             required
           />
-          <button type="submit" class="px-3 py-1.5 text-sm font-medium rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white transition">
+          <button type="submit" class="px-3.5 py-1.5 text-sm font-medium rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white transition shrink-0">
             + 新增
           </button>
         </form>
       </div>
-      <div class="overflow-x-auto">
+
+      <!-- 電腦版：10 欄表格 (md 以上顯示) -->
+      <div class="hidden md:block overflow-x-auto">
         <table class="w-full text-sm text-left">
           <thead class="text-xs text-gray-400 uppercase bg-gray-900/60 border-b border-gray-800">
             <tr>
@@ -154,61 +158,88 @@
               <th class="px-3 py-3 text-center">操作</th>
             </tr>
           </thead>
-          <tbody id="stocks-tbody" class="divide-y divide-gray-800">
-            <!-- JS 動態渲染 -->
-          </tbody>
+          <tbody id="stocks-tbody" class="divide-y divide-gray-800"></tbody>
         </table>
       </div>
+
+      <!-- 手機版：直式卡片排版 (md 以下顯示) -->
+      <div id="stocks-mobile-cards" class="md:hidden space-y-3"></div>
     </section>
 
     <!-- 4. 全球資產、美債殖利率、商品與期指 -->
     <section>
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
         <div class="flex flex-wrap items-center gap-2">
-          <h2 class="text-lg font-semibold text-white">4. 全球資產、美債殖利率、商品與美亞股期指</h2>
+          <h2 class="text-base sm:text-lg font-semibold text-white">4. 全球資產、美債殖利率、商品與美亞股期指</h2>
           <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">開盤中近即時 / 延遲</span>
         </div>
-        <span id="global-date" class="text-sm text-gray-200 font-mono">最新交易日參考：--</span>
+        <span id="global-date" class="text-xs sm:text-sm text-gray-200 font-mono">最新交易日參考：--</span>
       </div>
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-3 sm:gap-4">
         <!-- 美債 -->
-        <div class="bg-[#111827] border border-gray-800 rounded-xl p-4">
+        <div class="bg-[#111827] border border-gray-800 rounded-xl p-3.5 sm:p-4">
           <div class="flex items-center justify-between mb-3">
             <h3 class="text-sm font-semibold text-blue-400">美國國債殖利率 (參考)</h3>
             <span id="bonds-date" class="text-xs text-gray-300 font-mono">--</span>
           </div>
-          <div id="bonds-list" class="space-y-2.5"></div>
+          <div id="bonds-list" class="space-y-2"></div>
         </div>
         <!-- 商品與避險 -->
-        <div class="bg-[#111827] border border-gray-800 rounded-xl p-4">
+        <div class="bg-[#111827] border border-gray-800 rounded-xl p-3.5 sm:p-4">
           <div class="flex items-center justify-between mb-3">
             <h3 class="text-sm font-semibold text-amber-400">商品、VIX 恐慌與加密貨幣</h3>
             <span id="commodities-date" class="text-xs text-gray-300 font-mono">--</span>
           </div>
-          <div id="commodities-list" class="space-y-2.5"></div>
+          <div id="commodities-list" class="space-y-2"></div>
         </div>
         <!-- 亞股與美股期指 -->
-        <div class="bg-[#111827] border border-gray-800 rounded-xl p-4">
+        <div class="bg-[#111827] border border-gray-800 rounded-xl p-3.5 sm:p-4">
           <div class="flex items-center justify-between mb-3">
             <h3 class="text-sm font-semibold text-purple-400">日韓股市、半導體與期指</h3>
             <span id="indices-date" class="text-xs text-gray-300 font-mono">--</span>
           </div>
-          <div id="indices-list" class="space-y-2.5"></div>
+          <div id="indices-list" class="space-y-2"></div>
         </div>
       </div>
     </section>
 
+    <!-- 5. 每日財經與科技快訊 -->
+    <section class="bg-[#111827] border border-gray-800 rounded-xl p-3.5 sm:p-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 class="text-base sm:text-lg font-semibold text-white">5. 每日財經與科技快訊</h2>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-400 border border-blue-500/30">Google News RSS</span>
+          </div>
+          <span id="news-updated" class="text-xs sm:text-sm text-gray-200 font-mono inline-block mt-1">更新時間：--</span>
+        </div>
+        <!-- 新聞分類篩選按鈕 -->
+        <div class="flex items-center gap-1.5 bg-gray-900/80 p-1 rounded-lg border border-gray-800 self-start sm:self-auto">
+          <button data-news-filter="all" class="news-tab px-3 py-1 text-xs font-medium rounded-md bg-blue-600 text-white transition">全部</button>
+          <button data-news-filter="finance" class="news-tab px-3 py-1 text-xs font-medium rounded-md text-gray-300 hover:text-white transition">財經/台股</button>
+          <button data-news-filter="tech" class="news-tab px-3 py-1 text-xs font-medium rounded-md text-gray-300 hover:text-white transition">科技/半導體</button>
+        </div>
+      </div>
+      <div id="news-list" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="text-sm text-gray-500 py-4 text-center col-span-full">載入新聞中...</div>
+      </div>
+    </section>
+
     <footer class="text-center text-xs text-gray-500 pt-4 border-t border-gray-800">
-      資料來源：Yahoo Finance（開盤時段為近即時/延遲報價） / 臺灣證券交易所官方公開資訊（盤後結算），由 GitHub Actions 抓取並寫入 data.json
+      資料來源：Yahoo Finance / 臺灣證券交易所官方公開資訊 / Google News RSS
     </footer>
   </div>
 
   <script>
     const DEFAULT_WATCHLIST = ['2330', '3037', '2317', '2308', '2454', '2059', '3008', '2383', '2368'];
     const WORKER_URL = 'https://market-proxy.lobo-b2ul.workers.dev';
-    let globalData = null;
+    const LIVE_CACHE_KEY = 'global_markets_cache';
+    const NEWS_CACHE_KEY = 'global_news_cache';
 
-    // 支援多個可能的 key 別名，並維持 Yahoo Finance 原始標籤
+    let globalData = null;
+    let currentNews = [];
+    let currentNewsFilter = 'all';
+
     const MARKET_DEFS = {
       'USD/TWD': { label: '美元 / 台幣', keys: ['USD/TWD'] },
       'JPY/TWD': { label: '日圓 / 台幣', keys: ['JPY/TWD'] },
@@ -241,6 +272,47 @@
 
     function fmtTwDate(d) {
       return d && d.length === 8 ? `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6, 8)}` : (d || '--');
+    }
+
+    function fmtNewsTime(pubDateStr) {
+      if (!pubDateStr) return '';
+      const d = new Date(pubDateStr);
+      if (isNaN(d.getTime())) return pubDateStr;
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      const hh = String(d.getHours()).padStart(2, '0');
+      const min = String(d.getMinutes()).padStart(2, '0');
+      return `${mm}-${dd} ${hh}:${min}`;
+    }
+
+    function saveMarketsCache(markets, fetchedAt) {
+      if (markets && Object.keys(markets).length > 0) {
+        localStorage.setItem(LIVE_CACHE_KEY, JSON.stringify({ markets, fetchedAt }));
+      }
+    }
+
+    function loadMarketsCache() {
+      try {
+        const raw = localStorage.getItem(LIVE_CACHE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function saveNewsCache(news, fetchedAt) {
+      if (Array.isArray(news) && news.length > 0) {
+        localStorage.setItem(NEWS_CACHE_KEY, JSON.stringify({ news, fetchedAt }));
+      }
+    }
+
+    function loadNewsCache() {
+      try {
+        const raw = localStorage.getItem(NEWS_CACHE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
     }
 
     function getWatchlist() {
@@ -286,12 +358,12 @@
           ? `<span class="text-xs font-mono text-gray-200 bg-gray-800/80 px-1.5 py-0.5 rounded ml-2">${item.date}</span>`
           : '';
         return `
-          <div class="bg-[#111827] border border-gray-800 rounded-xl p-5 flex items-center justify-between">
+          <div class="bg-[#111827] border border-gray-800 rounded-xl p-4 sm:p-5 flex items-center justify-between">
             <div>
-              <div class="text-sm text-gray-300 flex items-center">${label}${dateTag}</div>
-              <div class="text-3xl font-bold font-mono text-white mt-1">${item.price}</div>
+              <div class="text-xs sm:text-sm text-gray-300 flex items-center">${label}${dateTag}</div>
+              <div class="text-2xl sm:text-3xl font-bold font-mono text-white mt-1">${item.price}</div>
             </div>
-            <div class="px-3 py-1 rounded-full text-sm font-semibold font-mono ${getBadgeClass(item.change_pct)}">
+            <div class="px-2.5 sm:px-3 py-1 rounded-full text-xs sm:text-sm font-semibold font-mono ${getBadgeClass(item.change_pct)}">
               ${formatPct(item.change_pct)}
             </div>
           </div>
@@ -315,14 +387,14 @@
         if (item.date) dates.add(item.date);
         const shortDate = item.date ? item.date.slice(5) : '';
         return `
-          <div class="flex justify-between items-center text-sm py-1.5 border-b border-gray-800/60 last:border-0">
-            <div class="flex items-center gap-2 min-w-0">
+          <div class="flex justify-between items-center text-xs sm:text-sm py-1.5 border-b border-gray-800/60 last:border-0 gap-2">
+            <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
               <span class="text-gray-200 truncate">${label}</span>
-              ${shortDate ? `<span class="text-xs font-mono text-gray-200 bg-gray-800/80 px-1.5 py-0.5 rounded shrink-0">${shortDate}</span>` : ''}
+              ${shortDate ? `<span class="text-[11px] sm:text-xs font-mono text-gray-200 bg-gray-800/80 px-1.5 py-0.5 rounded shrink-0">${shortDate}</span>` : ''}
             </div>
-            <div class="flex items-center gap-3 font-mono shrink-0">
+            <div class="flex items-center gap-2 sm:gap-3 font-mono shrink-0">
               <span class="text-white font-medium">${item.price}</span>
-              <span class="text-xs px-2 py-0.5 rounded ${getBadgeClass(item.change_pct)} w-16 text-right">
+              <span class="text-[11px] sm:text-xs px-1.5 sm:px-2 py-0.5 rounded ${getBadgeClass(item.change_pct)} w-14 sm:w-16 text-right">
                 ${formatPct(item.change_pct)}
               </span>
             </div>
@@ -332,13 +404,9 @@
 
       const dateEl = document.getElementById(dateElId);
       if (dateEl) {
-        if (dates.size === 0) {
-          dateEl.textContent = '--';
-        } else if (dates.size === 1) {
-          dateEl.textContent = [...dates][0];
-        } else {
-          dateEl.textContent = '各商品交易日如列示';
-        }
+        if (dates.size === 0) dateEl.textContent = '--';
+        else if (dates.size === 1) dateEl.textContent = [...dates][0];
+        else dateEl.textContent = '各商品交易日如列示';
       }
     }
 
@@ -348,7 +416,7 @@
 
       if (!macro || macro.status !== 'OK' || !macro.data || macro.data.length === 0) {
         dateEl.textContent = '資料日期：非交易日或尚未公布';
-        tbody.innerHTML = `<tr><td colspan="4" class="px-4 py-6 text-center text-gray-400">目前 data.json 無當日三大法人資料（可能為假日或盤後尚未更新）</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="4" class="px-4 py-6 text-center text-gray-400">目前 data.json 無當日三大法人資料</td></tr>`;
         return;
       }
 
@@ -366,10 +434,10 @@
         const sign = diff > 0 ? '+' : '';
         return `
           <tr class="hover:bg-gray-800/40 transition">
-            <td class="px-4 py-3 font-medium text-gray-200">${name}</td>
-            <td class="px-4 py-3 text-right font-mono text-gray-300">${buy.toFixed(2)}</td>
-            <td class="px-4 py-3 text-right font-mono text-gray-300">${sell.toFixed(2)}</td>
-            <td class="px-4 py-3 text-right font-mono font-semibold ${getColorClass(diff)}">${sign}${diff.toFixed(2)}</td>
+            <td class="px-2 sm:px-4 py-2.5 sm:py-3 font-medium text-gray-200">${name}</td>
+            <td class="hidden sm:table-cell px-4 py-3 text-right font-mono text-gray-300">${buy.toFixed(2)}</td>
+            <td class="hidden sm:table-cell px-4 py-3 text-right font-mono text-gray-300">${sell.toFixed(2)}</td>
+            <td class="px-2 sm:px-4 py-2.5 sm:py-3 text-right font-mono font-semibold ${getColorClass(diff)}">${sign}${diff.toFixed(2)}</td>
           </tr>
         `;
       }).join('');
@@ -377,11 +445,13 @@
 
     function renderStocks() {
       const tbody = document.getElementById('stocks-tbody');
+      const mobileContainer = document.getElementById('stocks-mobile-cards');
       const watchlist = getWatchlist();
       const stockMap = (globalData && globalData.twse_stocks) ? globalData.twse_stocks : {};
 
       if (watchlist.length === 0) {
         tbody.innerHTML = `<tr><td colspan="10" class="px-4 py-6 text-center text-gray-500">尚未加入任何自選股</td></tr>`;
+        mobileContainer.innerHTML = `<div class="text-center text-sm text-gray-500 py-6">尚未加入任何自選股</div>`;
         return;
       }
 
@@ -393,6 +463,7 @@
           : `<span class="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400">連賣${Math.abs(streak)}</span>`;
       };
 
+      // 1. 電腦版表格 HTML
       tbody.innerHTML = watchlist.map(code => {
         const info = stockMap[code];
         const wantgooUrl = `https://www.wantgoo.com/stock/${code}/margin-trading/synopsis`;
@@ -408,12 +479,8 @@
               <td class="px-3 py-3 text-right text-gray-500">--</td>
               <td class="px-3 py-3 text-right text-gray-500">--</td>
               <td class="px-3 py-3 text-right text-gray-500">--</td>
-              <td class="px-3 py-3 text-center">
-                <a href="${wantgooUrl}" target="_blank" class="text-xs text-blue-400 hover:underline">資券 ↗</a>
-              </td>
-              <td class="px-3 py-3 text-center">
-                <button onclick="removeStock('${code}')" class="text-xs text-gray-500 hover:text-red-400">移除</button>
-              </td>
+              <td class="px-3 py-3 text-center"><a href="${wantgooUrl}" target="_blank" class="text-xs text-blue-400 hover:underline">資券 ↗</a></td>
+              <td class="px-3 py-3 text-center"><button onclick="removeStock('${code}')" class="text-xs text-gray-500 hover:text-red-400">移除</button></td>
             </tr>
           `;
         }
@@ -421,7 +488,6 @@
         const sblChg = info.sbl_net_chg ?? 0;
         const realF = info.real_foreign ?? info.foreign_lots;
         const sblNote = sblChg < 0 ? ' (還券)' : (sblChg > 0 ? ' (加空)' : '');
-
         const realFBadge = makeStreakBadge(info.real_foreign_streak ?? 0);
         const trustBadge = makeStreakBadge(info.trust_streak ?? 0);
 
@@ -444,13 +510,119 @@
             <td class="px-3 py-3 text-right font-mono ${sblChg < 0 ? 'text-amber-400' : 'text-gray-300'}">${fmtLot(sblChg)}${sblNote}</td>
             <td class="px-3 py-3 text-right font-mono font-bold ${getColorClass(realF)}">${fmtLot(realF)}${realFBadge}</td>
             <td class="px-3 py-3 text-right font-mono ${getColorClass(info.trust_lots)}">${fmtLot(info.trust_lots)}${trustBadge}</td>
-            <td class="px-3 py-3 text-center">
-              <a href="${wantgooUrl}" target="_blank" class="text-xs text-blue-400 hover:underline">資券 ↗</a>
-            </td>
-            <td class="px-3 py-3 text-center">
-              <button onclick="removeStock('${code}')" class="text-xs text-gray-500 hover:text-red-400">移除</button>
-            </td>
+            <td class="px-3 py-3 text-center"><a href="${wantgooUrl}" target="_blank" class="text-xs text-blue-400 hover:underline">資券 ↗</a></td>
+            <td class="px-3 py-3 text-center"><button onclick="removeStock('${code}')" class="text-xs text-gray-500 hover:text-red-400">移除</button></td>
           </tr>
+        `;
+      }).join('');
+
+      // 2. 手機版卡片 HTML
+      mobileContainer.innerHTML = watchlist.map(code => {
+        const info = stockMap[code];
+        const wantgooUrl = `https://www.wantgoo.com/stock/${code}/margin-trading/synopsis`;
+
+        if (!info) {
+          return `
+            <div class="bg-gray-900/70 border border-gray-800 rounded-xl p-3.5 flex items-center justify-between">
+              <div>
+                <span class="font-mono font-bold text-white mr-2">${code}</span>
+                <span class="text-xs text-gray-500">無資料 / 非上市股</span>
+              </div>
+              <button onclick="removeStock('${code}')" class="text-xs text-gray-500 hover:text-red-400 px-2 py-1">移除</button>
+            </div>
+          `;
+        }
+
+        const sblChg = info.sbl_net_chg ?? 0;
+        const realF = info.real_foreign ?? info.foreign_lots;
+        const sblNote = sblChg < 0 ? ' (還券)' : (sblChg > 0 ? ' (加空)' : '');
+        const realFBadge = makeStreakBadge(info.real_foreign_streak ?? 0);
+        const trustBadge = makeStreakBadge(info.trust_streak ?? 0);
+
+        const pricePart = (info.close !== undefined && info.close !== null)
+          ? `<div class="text-right font-mono">
+               <div class="text-base font-bold text-white">${info.close}</div>
+               <div class="text-xs ${getColorClass(info.change_pct)}">${formatPct(info.change_pct)}</div>
+             </div>`
+          : `<div class="text-xs text-gray-500">--</div>`;
+
+        const techPart = info.tech
+          ? `<div class="text-xs font-mono text-gray-300">K:${info.tech.k} / D:${info.tech.d} ｜ <span class="${info.tech.osc >= 0 ? 'up-text' : 'down-text'}">OSC:${info.tech.osc >= 0 ? '+' : ''}${info.tech.osc}</span></div>`
+          : `<div class="text-xs text-gray-500">KD / MACD：--</div>`;
+
+        return `
+          <div class="bg-gray-900/70 border border-gray-800 rounded-xl p-3.5 space-y-2.5">
+            <!-- 第一排：代號名稱與收盤漲跌 -->
+            <div class="flex items-start justify-between border-b border-gray-800/80 pb-2">
+              <div>
+                <span class="font-mono font-bold text-white text-base">${code}</span>
+                <span class="ml-1.5 text-sm font-medium text-gray-200">${info.name}</span>
+              </div>
+              ${pricePart}
+            </div>
+            <!-- 第二排：籌碼 2x2 格子 -->
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div class="bg-gray-950/50 rounded-lg p-2">
+                <div class="text-gray-400 text-[11px]">實質外資 (張)</div>
+                <div class="font-mono font-bold mt-0.5 ${getColorClass(realF)}">${fmtLot(realF)}${realFBadge}</div>
+              </div>
+              <div class="bg-gray-950/50 rounded-lg p-2">
+                <div class="text-gray-400 text-[11px]">投信 (張)</div>
+                <div class="font-mono font-semibold mt-0.5 ${getColorClass(info.trust_lots)}">${fmtLot(info.trust_lots)}${trustBadge}</div>
+              </div>
+              <div class="bg-gray-950/50 rounded-lg p-2">
+                <div class="text-gray-400 text-[11px]">表列外資 (張)</div>
+                <div class="font-mono mt-0.5 ${getColorClass(info.foreign_lots)}">${fmtLot(info.foreign_lots)}</div>
+              </div>
+              <div class="bg-gray-950/50 rounded-lg p-2">
+                <div class="text-gray-400 text-[11px]">借券增減 (張)</div>
+                <div class="font-mono mt-0.5 ${sblChg < 0 ? 'text-amber-400' : 'text-gray-300'}">${fmtLot(sblChg)}${sblNote}</div>
+              </div>
+            </div>
+            <!-- 第三排：技術指標 + 連結與移除 -->
+            <div class="flex items-center justify-between pt-1">
+              ${techPart}
+              <div class="flex items-center gap-3 shrink-0">
+                <a href="${wantgooUrl}" target="_blank" class="text-xs text-blue-400 hover:underline">資券 ↗</a>
+                <button onclick="removeStock('${code}')" class="text-xs text-gray-500 hover:text-red-400">移除</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderNews() {
+      const container = document.getElementById('news-list');
+      const filtered = currentNewsFilter === 'all'
+        ? currentNews
+        : currentNews.filter(n => n.category === currentNewsFilter);
+
+      if (!filtered || filtered.length === 0) {
+        container.innerHTML = `<div class="text-sm text-gray-500 py-6 text-center col-span-full">目前無新聞資料，請點選「⚡ 即時報價＋新聞」取得最新快訊。</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
+        const isTech = item.category === 'tech';
+        const badge = isTech
+          ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30 shrink-0">科技</span>`
+          : `<span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 shrink-0">財經</span>`;
+        const timeStr = fmtNewsTime(item.pub_date);
+        const sourceStr = item.source ? `${item.source}` : '新聞';
+
+        return `
+          <a href="${item.link}" target="_blank" rel="noopener noreferrer"
+             class="block bg-gray-900/60 hover:bg-gray-800/70 border border-gray-800/80 rounded-lg p-3 transition group">
+            <div class="flex items-start gap-2">
+              ${badge}
+              <h3 class="text-xs sm:text-sm text-gray-200 group-hover:text-white leading-snug line-clamp-2">${item.title}</h3>
+            </div>
+            <div class="flex items-center justify-between text-[11px] text-gray-400 font-mono mt-2 pl-1">
+              <span class="truncate pr-2">${sourceStr}</span>
+              <span class="shrink-0">${timeStr}</span>
+            </div>
+          </a>
         `;
       }).join('');
     }
@@ -480,23 +652,6 @@
       renderMarketList('indices-list', 'indices-date', ['NIKKEI', 'KOSPI', 'TSM', 'NVDA', 'SOX', 'NQMAIN', 'ESMAIN'], markets);
     }
 
-       const LIVE_CACHE_KEY = 'global_markets_cache';
-
-    function saveMarketsCache(markets, fetchedAt) {
-      if (markets && Object.keys(markets).length > 0) {
-        localStorage.setItem(LIVE_CACHE_KEY, JSON.stringify({ markets, fetchedAt }));
-      }
-    }
-
-    function loadMarketsCache() {
-      try {
-        const raw = localStorage.getItem(LIVE_CACHE_KEY);
-        return raw ? JSON.parse(raw) : null;
-      } catch (e) {
-        return null;
-      }
-    }
-
     async function loadData() {
       const statusEl = document.getElementById('data-status');
       const updatedEl = document.getElementById('updated-at');
@@ -516,7 +671,7 @@
         const twDate = data.twse_date || (data.twse_macro && data.twse_macro.date) || '';
         document.getElementById('stocks-date').textContent = `資料日期：${fmtTwDate(twDate)}`;
 
-        // 關鍵修正：如果 data.json 裡的 markets 是空的，就自動沿用上一次成功更新的快取紀錄
+        // 保留第 1、4 區快取
         const fileMarkets = data.markets || {};
         if (Object.keys(fileMarkets).length > 0) {
           updateGlobalSections(fileMarkets, false);
@@ -525,14 +680,28 @@
           const cached = loadMarketsCache();
           if (cached && cached.markets) {
             updateGlobalSections(cached.markets, true);
-            statusEl.textContent = `已連線 data.json（第 1、4 區沿用上次更新 ${cached.fetchedAt || ''}）`;
+            statusEl.textContent = `已連線 data.json（第 1、4 區沿用 ${cached.fetchedAt || '上次更新'}）`;
           } else {
             updateGlobalSections({}, false);
           }
         }
 
+        // 載入新聞（若 data.json 尚無新聞則沿用上次快取）
+        if (Array.isArray(data.news) && data.news.length > 0) {
+          currentNews = data.news;
+          saveNewsCache(data.news, data.updated_at || '');
+          document.getElementById('news-updated').textContent = `更新時間：${data.updated_at || '--'}`;
+        } else {
+          const cachedNews = loadNewsCache();
+          if (cachedNews && cachedNews.news) {
+            currentNews = cachedNews.news;
+            document.getElementById('news-updated').textContent = `更新時間：${cachedNews.fetchedAt || '--'}（快取）`;
+          }
+        }
+
         renderMacro(data.twse_macro);
         renderStocks();
+        renderNews();
       } catch (err) {
         statusEl.textContent = `讀取失敗（${err.message}）`;
         statusEl.className = 'text-red-400';
@@ -543,14 +712,10 @@
     async function fetchLiveMarkets() {
       const statusEl = document.getElementById('data-status');
       const liveBtn = document.getElementById('live-btn');
-      if (!WORKER_URL || WORKER_URL.includes('你的帳號')) {
-        alert('請先在 index.html 中的 WORKER_URL 填入你的 Cloudflare Worker 網址！');
-        return;
-      }
       try {
         liveBtn.disabled = true;
         liveBtn.textContent = '更新中...';
-        statusEl.textContent = '正在透過 Cloudflare Worker 取得即時報價...';
+        statusEl.textContent = '正在透過 Cloudflare Worker 取得即時報價與新聞...';
         statusEl.className = 'text-yellow-400';
 
         const res = await fetch(`${WORKER_URL}?t=${Date.now()}`);
@@ -561,20 +726,37 @@
         if (Object.keys(liveMarkets).length > 0) {
           saveMarketsCache(liveMarkets, liveData.fetched_at);
           updateGlobalSections(liveMarkets, true);
-          statusEl.textContent = `第 1、4 區已即時更新（${liveData.fetched_at}）`;
-          statusEl.className = 'text-emerald-400';
-        } else {
-          throw new Error('Worker 回傳空資料');
         }
+
+        if (Array.isArray(liveData.news) && liveData.news.length > 0) {
+          currentNews = liveData.news;
+          saveNewsCache(liveData.news, liveData.fetched_at);
+          document.getElementById('news-updated').textContent = `更新時間：${liveData.fetched_at}（即時更新）`;
+          renderNews();
+        }
+
+        statusEl.textContent = `第 1、4、5 區已即時更新（${liveData.fetched_at}）`;
+        statusEl.className = 'text-emerald-400';
       } catch (err) {
         statusEl.textContent = `即時更新失敗（${err.message}）`;
         statusEl.className = 'text-red-400';
       } finally {
         liveBtn.disabled = false;
-        liveBtn.textContent = '⚡ 即時更新全球報價';
+        liveBtn.textContent = '⚡ 即時報價＋新聞';
       }
     }
-    
+
+    document.querySelectorAll('.news-tab').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        currentNewsFilter = e.target.getAttribute('data-news-filter');
+        document.querySelectorAll('.news-tab').forEach(b => {
+          b.className = 'news-tab px-3 py-1 text-xs font-medium rounded-md text-gray-300 hover:text-white transition';
+        });
+        e.target.className = 'news-tab px-3 py-1 text-xs font-medium rounded-md bg-blue-600 text-white transition';
+        renderNews();
+      });
+    });
+
     document.getElementById('add-stock-form').addEventListener('submit', (e) => {
       e.preventDefault();
       const input = document.getElementById('stock-code-input');
@@ -593,10 +775,10 @@
       const body = document.body;
       if (body.classList.contains('tw-color')) {
         body.classList.replace('tw-color', 'us-color');
-        e.target.textContent = '目前：國際綠漲紅跌（點此切換）';
+        e.target.textContent = '綠漲紅跌（切換）';
       } else {
         body.classList.replace('us-color', 'tw-color');
-        e.target.textContent = '目前：台股紅漲綠跌（點此切換）';
+        e.target.textContent = '紅漲綠跌（切換）';
       }
     });
 
