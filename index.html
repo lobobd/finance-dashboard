@@ -47,7 +47,7 @@
         <h1 class="text-2xl font-bold tracking-tight text-white">全球金融與台股外資籌碼監控</h1>
         <p class="text-sm text-gray-400 mt-1">
           資料狀態：<span id="data-status" class="text-yellow-400">正在讀取 data.json...</span>
-          ｜ 更新時間：<span id="updated-at" class="text-gray-300 font-mono">--</span>
+          ｜ 爬蟲執行時間：<span id="updated-at" class="text-gray-300 font-mono">--</span>
         </p>
       </div>
       <div class="flex items-center gap-3">
@@ -62,8 +62,14 @@
 
     <!-- 1. 匯率與主要指標卡片 -->
     <section>
-      <div class="flex items-center justify-between mb-3">
-        <h2 class="text-lg font-semibold text-white">1. 外匯走勢（USD/TWD、JPY/TWD）</h2>
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <h2 class="text-lg font-semibold text-white">1. 外匯走勢（USD/TWD、JPY/TWD）</h2>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">近即時 / 延遲</span>
+          </div>
+          <span id="forex-date" class="text-xs text-gray-400 font-mono">資料日期：--</span>
+        </div>
         <div class="flex gap-3 text-xs">
           <a href="https://invest.cnyes.com/forex/detail/USDTWD/history" target="_blank" class="text-blue-400 hover:underline">鉅亨網 USD/TWD ↗</a>
           <a href="https://invest.cnyes.com/forex/detail/JPYTWD/history#fixed" target="_blank" class="text-blue-400 hover:underline">鉅亨網 JPY/TWD ↗</a>
@@ -77,7 +83,10 @@
     <!-- 2. 台股大盤三大法人買賣超 -->
     <section class="bg-[#111827] border border-gray-800 rounded-xl p-5">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
-        <h2 class="text-lg font-semibold text-white">2. 台股大盤三大法人買賣超（當日）</h2>
+        <div class="flex items-center gap-2">
+          <h2 class="text-lg font-semibold text-white">2. 台股大盤三大法人買賣超（當日）</h2>
+          <span class="text-[11px] px-2 py-0.5 rounded-full bg-gray-700/60 text-gray-300 border border-gray-600/40">盤後結算</span>
+        </div>
         <span id="twse-date" class="text-xs text-gray-400 font-mono">資料日期：--</span>
       </div>
       <div class="overflow-x-auto">
@@ -101,8 +110,14 @@
     <section class="bg-[#111827] border border-gray-800 rounded-xl p-5">
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
         <div>
-          <h2 class="text-lg font-semibold text-white">3. 自選個股外資與三大法人動向</h2>
-          <p class="text-xs text-gray-400 mt-0.5">點擊「玩股網資券變化」可進一步核對外資是否為借券還券或實質賣出（清單自動儲存於本機）</p>
+          <div class="flex items-center gap-2">
+            <h2 class="text-lg font-semibold text-white">3. 自選個股外資與三大法人動向</h2>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-gray-700/60 text-gray-300 border border-gray-600/40">盤後結算</span>
+          </div>
+          <p class="text-xs text-gray-400 mt-0.5">
+            <span id="stocks-date" class="font-mono text-gray-300">資料日期：--</span>
+            ｜ 點擊「玩股網」可進一步核對資券變化（清單自動儲存於本機）
+          </p>
         </div>
         <form id="add-stock-form" class="flex items-center gap-2">
           <input
@@ -131,7 +146,7 @@
               <th class="px-3 py-3 text-right">投信 (張)</th>
               <th class="px-3 py-3 text-center">玩股網</th>
               <th class="px-3 py-3 text-center">操作</th>
-          </tr>
+            </tr>
           </thead>
           <tbody id="stocks-tbody" class="divide-y divide-gray-800">
             <!-- JS 動態渲染 -->
@@ -142,55 +157,84 @@
 
     <!-- 4. 全球資產、美債殖利率、商品與期指 -->
     <section>
-      <h2 class="text-lg font-semibold text-white mb-3">4. 全球資產、美債殖利率、商品與美亞股期指</h2>
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2">
+          <h2 class="text-lg font-semibold text-white">4. 全球資產、美債殖利率、商品與美亞股期指</h2>
+          <span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">開盤中近即時 / 延遲</span>
+        </div>
+        <span id="global-date" class="text-xs text-gray-400 font-mono">最新交易日參考：--</span>
+      </div>
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <!-- 美債 -->
         <div class="bg-[#111827] border border-gray-800 rounded-xl p-4">
-          <h3 class="text-sm font-semibold text-blue-400 mb-3">美國國債殖利率 (參考)</h3>
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-semibold text-blue-400">美國國債殖利率 (參考)</h3>
+            <span id="bonds-date" class="text-[11px] text-gray-500 font-mono">--</span>
+          </div>
           <div id="bonds-list" class="space-y-2.5"></div>
         </div>
         <!-- 商品與避險 -->
         <div class="bg-[#111827] border border-gray-800 rounded-xl p-4">
-          <h3 class="text-sm font-semibold text-amber-400 mb-3">商品、VIX 恐慌與加密貨幣</h3>
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-semibold text-amber-400">商品、VIX 恐慌與加密貨幣</h3>
+            <span id="commodities-date" class="text-[11px] text-gray-500 font-mono">--</span>
+          </div>
           <div id="commodities-list" class="space-y-2.5"></div>
         </div>
         <!-- 亞股與美股期指 -->
         <div class="bg-[#111827] border border-gray-800 rounded-xl p-4">
-          <h3 class="text-sm font-semibold text-purple-400 mb-3">日韓股市、半導體與期指</h3>
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-semibold text-purple-400">日韓股市、半導體與期指</h3>
+            <span id="indices-date" class="text-[11px] text-gray-500 font-mono">--</span>
+          </div>
           <div id="indices-list" class="space-y-2.5"></div>
         </div>
       </div>
     </section>
 
     <footer class="text-center text-xs text-gray-500 pt-4 border-t border-gray-800">
-      資料來源：Yahoo Finance / 臺灣證券交易所官方公開資訊（由 GitHub Actions 每日盤後自動抓取並寫入 data.json）
+      資料來源：Yahoo Finance（開盤時段為近即時/延遲報價） / 臺灣證券交易所官方公開資訊（盤後結算），由 GitHub Actions 抓取並寫入 data.json
     </footer>
   </div>
 
   <script>
-    const DEFAULT_WATCHLIST = ['2330', '3037', '2317', '2308', '2454'];
+    const DEFAULT_WATCHLIST = ['2330', '3037', '2317', '2308', '2454', '2059', '3008', '2383', '2368'];
     let globalData = null;
 
-    const LABELS = {
-      'USD/TWD': '美元 / 台幣',
-      'JPY/TWD': '日圓 / 台幣',
-      'US6M': '美債 6M (短債參考)',
-      'US2Y': '美債 2Y 期貨殖利率',
-      'US5Y': '美債 5Y 殖利率',
-      'US10Y': '美債 10Y 殖利率',
-      'US20Y': '美債 20-30Y 殖利率',
-      'GOLD': '黃金期貨 (GC=F)',
-      'OIL': '原油期貨 (CL=F)',
-      'VIX': '恐慌指數 (VIX)',
-      'BTC': '比特幣 (BTC-USD)',
-      'NIKKEI': '日經 225 (^N225)',
-      'KOSPI': '韓國綜合 (^KS11)',
-      'TSM': '台積電 ADR (TSM)',
-      'NVDA': '輝達 (NVDA)',
-      'SOX': '費城半導體 (^SOX)',
-      'NQmain': '那斯達克期貨 (NQ=F)',
-      'ESmain': '標普500期貨 (ES=F)'
+    // 支援多個可能的 key 別名，並維持 Yahoo Finance 原始標籤
+    const MARKET_DEFS = {
+      'USD/TWD': { label: '美元 / 台幣', keys: ['USD/TWD'] },
+      'JPY/TWD': { label: '日圓 / 台幣', keys: ['JPY/TWD'] },
+      'US6M': { label: '美債 6M (短債參考)', keys: ['US6M'] },
+      'US2Y': { label: '美債 2Y 期貨殖利率', keys: ['US2Y'] },
+      'US5Y': { label: '美債 5Y 殖利率', keys: ['US5Y'] },
+      'US10Y': { label: '美債 10Y 殖利率', keys: ['US10Y'] },
+      'US20Y': { label: '美債 20-30Y 殖利率', keys: ['US20Y'] },
+      'GCMAIN': { label: '黃金期貨 (GC=F)', keys: ['GCMAIN', 'GOLD'] },
+      'CLMAIN': { label: '原油期貨 (CL=F)', keys: ['CLMAIN', 'OIL'] },
+      'VIX': { label: '恐慌指數 (VIX)', keys: ['VIX'] },
+      'BTC': { label: '比特幣 (BTC-USD)', keys: ['BTC'] },
+      'NIKKEI': { label: '日經 225 (^N225)', keys: ['NIKKEI'] },
+      'KOSPI': { label: '韓國綜合 (^KS11)', keys: ['KOSPI'] },
+      'TSM': { label: '台積電 ADR (TSM)', keys: ['TSM'] },
+      'NVDA': { label: '輝達 (NVDA)', keys: ['NVDA'] },
+      'SOX': { label: '費城半導體 (^SOX)', keys: ['SOX'] },
+      'NQMAIN': { label: '那斯達克期貨 (NQ=F)', keys: ['NQMAIN', 'NQmain'] },
+      'ESMAIN': { label: '標普500期貨 (ES=F)', keys: ['ESMAIN', 'ESmain'] }
     };
+
+    function getMarketItem(markets, id) {
+      const def = MARKET_DEFS[id];
+      if (!def || !markets) return null;
+      for (const k of def.keys) {
+        if (markets[k] !== undefined) return markets[k];
+      }
+      return null;
+    }
+
+    function fmtTwDate(d) {
+      return d && d.length === 8 ? `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6, 8)}` : (d || '--');
+    }
 
     function getWatchlist() {
       try {
@@ -226,14 +270,16 @@
       const container = document.getElementById('forex-grid');
       const keys = ['USD/TWD', 'JPY/TWD'];
       container.innerHTML = keys.map(k => {
-        const item = markets[k];
+        const item = getMarketItem(markets, k);
+        const label = MARKET_DEFS[k].label;
         if (!item) {
-          return `<div class="bg-[#111827] border border-gray-800 rounded-xl p-4 text-gray-500">${LABELS[k]}：暫無資料</div>`;
+          return `<div class="bg-[#111827] border border-gray-800 rounded-xl p-4 text-gray-500">${label}：暫無資料</div>`;
         }
+        const dateTag = item.date ? `<span class="text-[11px] text-gray-500 font-mono ml-2">${item.date}</span>` : '';
         return `
           <div class="bg-[#111827] border border-gray-800 rounded-xl p-5 flex items-center justify-between">
             <div>
-              <div class="text-sm text-gray-400">${LABELS[k]}</div>
+              <div class="text-sm text-gray-400">${label}${dateTag}</div>
               <div class="text-3xl font-bold font-mono text-white mt-1">${item.price}</div>
             </div>
             <div class="px-3 py-1 rounded-full text-sm font-semibold font-mono ${getBadgeClass(item.change_pct)}">
@@ -244,20 +290,28 @@
       }).join('');
     }
 
-    function renderMarketList(containerId, keys, markets) {
+    function renderMarketList(containerId, dateElId, ids, markets) {
       const container = document.getElementById(containerId);
-      container.innerHTML = keys.map(k => {
-        const item = markets[k];
+      const dates = new Set();
+
+      container.innerHTML = ids.map(id => {
+        const item = getMarketItem(markets, id);
+        const label = MARKET_DEFS[id].label;
         if (!item) {
           return `<div class="flex justify-between items-center text-sm py-1.5 border-b border-gray-800/60 last:border-0">
-            <span class="text-gray-400">${LABELS[k] || k}</span>
+            <span class="text-gray-400">${label}</span>
             <span class="text-gray-600">--</span>
           </div>`;
         }
+        if (item.date) dates.add(item.date);
+        const shortDate = item.date ? item.date.slice(5) : '';
         return `
           <div class="flex justify-between items-center text-sm py-1.5 border-b border-gray-800/60 last:border-0">
-            <span class="text-gray-300">${LABELS[k] || k}</span>
-            <div class="flex items-center gap-3 font-mono">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="text-gray-300 truncate">${label}</span>
+              ${shortDate ? `<span class="text-[10px] font-mono text-gray-500 shrink-0">${shortDate}</span>` : ''}
+            </div>
+            <div class="flex items-center gap-3 font-mono shrink-0">
               <span class="text-white font-medium">${item.price}</span>
               <span class="text-xs px-2 py-0.5 rounded ${getBadgeClass(item.change_pct)} w-16 text-right">
                 ${formatPct(item.change_pct)}
@@ -266,6 +320,17 @@
           </div>
         `;
       }).join('');
+
+      const dateEl = document.getElementById(dateElId);
+      if (dateEl) {
+        if (dates.size === 0) {
+          dateEl.textContent = '--';
+        } else if (dates.size === 1) {
+          dateEl.textContent = [...dates][0];
+        } else {
+          dateEl.textContent = '各商品交易日如列示';
+        }
+      }
     }
 
     function renderMacro(macro) {
@@ -278,7 +343,7 @@
         return;
       }
 
-      dateEl.textContent = `資料日期：${macro.date || '--'}`;
+      dateEl.textContent = `資料日期：${fmtTwDate(macro.date)}`;
       const toYi = (str) => {
         const num = parseFloat(String(str).replace(/,/g, ''));
         return isNaN(num) ? 0 : num / 1e8;
@@ -307,7 +372,7 @@
       const stockMap = (globalData && globalData.twse_stocks) ? globalData.twse_stocks : {};
 
       if (watchlist.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="9" class="px-4 py-6 text-center text-gray-500">尚未加入任何自選股</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="10" class="px-4 py-6 text-center text-gray-500">尚未加入任何自選股</td></tr>`;
         return;
       }
 
@@ -328,6 +393,7 @@
             <tr class="hover:bg-gray-800/40 transition">
               <td class="px-3 py-3 font-mono font-semibold text-white">${code}</td>
               <td class="px-3 py-3 text-gray-500 text-xs">無資料 / 非上市股</td>
+              <td class="px-3 py-3 text-right text-gray-500">--</td>
               <td class="px-3 py-3 text-right text-gray-500">--</td>
               <td class="px-3 py-3 text-right text-gray-500">--</td>
               <td class="px-3 py-3 text-right text-gray-500">--</td>
@@ -393,7 +459,6 @@
         statusEl.textContent = '讀取中...';
         statusEl.className = 'text-yellow-400';
 
-        // 加上時間戳避免瀏覽器快取舊的 data.json
         const res = await fetch(`./data.json?t=${Date.now()}`);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
@@ -404,10 +469,26 @@
         updatedEl.textContent = data.updated_at || '--';
 
         const markets = data.markets || {};
+
+        // 更新各區實際資料日期
+        const twDate = data.twse_date || (data.twse_macro && data.twse_macro.date) || '';
+        document.getElementById('stocks-date').textContent = `資料日期：${fmtTwDate(twDate)}`;
+
+        const usdItem = getMarketItem(markets, 'USD/TWD');
+        const jpyItem = getMarketItem(markets, 'JPY/TWD');
+        const forexDate = (usdItem && usdItem.date) || (jpyItem && jpyItem.date) || '--';
+        document.getElementById('forex-date').textContent = `資料日期：${forexDate}`;
+
+        const nqItem = getMarketItem(markets, 'NQMAIN');
+        const soxItem = getMarketItem(markets, 'SOX');
+        const tsmItem = getMarketItem(markets, 'TSM');
+        const globalDate = (nqItem && nqItem.date) || (soxItem && soxItem.date) || (tsmItem && tsmItem.date) || '--';
+        document.getElementById('global-date').textContent = `最新交易日參考：${globalDate}`;
+
         renderForex(markets);
-        renderMarketList('bonds-list', ['US6M', 'US2Y', 'US5Y', 'US10Y', 'US20Y'], markets);
-        renderMarketList('commodities-list', ['GOLD', 'OIL', 'VIX', 'BTC'], markets);
-        renderMarketList('indices-list', ['NIKKEI', 'KOSPI', 'TSM', 'NVDA', 'SOX', 'NQmain', 'ESmain'], markets);
+        renderMarketList('bonds-list', 'bonds-date', ['US6M', 'US2Y', 'US5Y', 'US10Y', 'US20Y'], markets);
+        renderMarketList('commodities-list', 'commodities-date', ['GCMAIN', 'CLMAIN', 'VIX', 'BTC'], markets);
+        renderMarketList('indices-list', 'indices-date', ['NIKKEI', 'KOSPI', 'TSM', 'NVDA', 'SOX', 'NQMAIN', 'ESMAIN'], markets);
         renderMacro(data.twse_macro);
         renderStocks();
       } catch (err) {
