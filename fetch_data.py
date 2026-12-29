@@ -283,15 +283,17 @@ def fetch_twse_t86(target_date):
     return stocks
 
 def fetch_news(limit_per_cat=6):
-    """透過 Google News RSS 抓取最新財經與科技新聞（免 API Key）"""
-    queries = {
-        "finance": "台股 OR 美股 OR 財經 OR 外資",
-        "tech": "半導體 OR 輝達 OR AI OR 台積電",
-    }
+    """透過 Google News RSS 抓取財經、科技，並指定來源抓取 Yahoo 奇摩股市與數位時代"""
+    queries = [
+        ("finance", "台股 OR 美股 OR 財經 OR 外資"),
+        ("finance", "site:tw.stock.yahoo.com"),
+        ("tech", "半導體 OR 輝達 OR AI OR 台積電"),
+        ("tech", "site:bnext.com.tw"),
+    ]
     news_items = []
     seen_titles = set()
 
-    for category, q in queries.items():
+    for category, q in queries:
         url = f"https://news.google.com/rss/search?q={quote(q)}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"
         try:
             res = requests.get(url, timeout=15)
@@ -319,7 +321,9 @@ def fetch_news(limit_per_cat=6):
                 if count >= limit_per_cat:
                     break
         except Exception as e:
-            print(f"[WARN] 新聞抓取失敗 ({category}): {e}")
+            print(f"[WARN] 新聞抓取失敗 ({q}): {e}")
+
+    # 依發布時間粗略維持最新在前（若需要可再排序），這裡直接回傳
     print(f"[INFO] 成功取得新聞，共 {len(news_items)} 則")
     return news_items
 
