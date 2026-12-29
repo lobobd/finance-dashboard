@@ -74,7 +74,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h2 class="text-base sm:text-lg font-semibold text-white">1. 外匯走勢（USD/TWD、JPY/TWD）</h2>
-            <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">近即時 / 延遲</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Yahoo Finance ｜ 近即時</span>
           </div>
           <span id="forex-date" class="text-xs sm:text-sm text-gray-200 font-mono inline-block mt-1">資料日期：--</span>
         </div>
@@ -93,7 +93,7 @@
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 mb-3 sm:mb-4">
         <div class="flex flex-wrap items-center gap-2">
           <h2 class="text-base sm:text-lg font-semibold text-white">2. 台股大盤三大法人買賣超（當日）</h2>
-          <span class="text-xs px-2 py-0.5 rounded-full bg-gray-700/60 text-gray-300 border border-gray-600/40">盤後結算</span>
+          <span class="text-xs px-2 py-0.5 rounded-full bg-gray-700/60 text-gray-300 border border-gray-600/40">證交所 TWSE (BFI82U) ｜ 盤後結算</span>
         </div>
         <span id="twse-date" class="text-xs sm:text-sm text-gray-200 font-mono">資料日期：--</span>
       </div>
@@ -120,11 +120,11 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h2 class="text-base sm:text-lg font-semibold text-white">3. 自選個股外資與三大法人動向</h2>
-            <span class="text-xs px-2 py-0.5 rounded-full bg-gray-700/60 text-gray-300 border border-gray-600/40">盤後結算</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-gray-700/60 text-gray-300 border border-gray-600/40">證交所 TWSE (T86 / TWT93U) ｜ 盤後結算</span>
           </div>
           <p class="text-xs text-gray-400 mt-1">
             <span id="stocks-date" class="font-mono text-xs sm:text-sm text-gray-200">資料日期：--</span>
-            <span class="hidden sm:inline"> ｜ 點擊「玩股網」可進一步核對資券變化（清單自動儲存於本機）</span>
+            <span class="hidden sm:inline"> ｜ 點擊「資券 / 技術」可前往玩股網核對籌碼與線圖（清單自動儲存於本機）</span>
           </p>
         </div>
         <form id="add-stock-form" class="flex items-center gap-2 w-full md:w-auto">
@@ -171,7 +171,7 @@
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
         <div class="flex flex-wrap items-center gap-2">
           <h2 class="text-base sm:text-lg font-semibold text-white">4. 全球資產、美債殖利率、商品與美亞股期指</h2>
-          <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">開盤中近即時 / 延遲</span>
+          <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">CNBC OTC / Yahoo Finance ｜ 近即時</span>
         </div>
         <span id="global-date" class="text-xs sm:text-sm text-gray-200 font-mono">最新交易日參考：--</span>
       </div>
@@ -179,7 +179,7 @@
         <!-- 美債 -->
         <div class="bg-[#111827] border border-gray-800 rounded-xl p-3.5 sm:p-4">
           <div class="flex items-center justify-between mb-3">
-            <h3 class="text-sm font-semibold text-blue-400">美國國債殖利率 (參考)</h3>
+            <h3 class="text-sm font-semibold text-blue-400">美國國債殖利率 <span class="text-[11px] font-normal text-gray-400">(CNBC OTC)</span></h3>
             <span id="bonds-date" class="text-xs text-gray-300 font-mono">--</span>
           </div>
           <div id="bonds-list" class="space-y-2"></div>
@@ -187,7 +187,7 @@
         <!-- 商品與避險 -->
         <div class="bg-[#111827] border border-gray-800 rounded-xl p-3.5 sm:p-4">
           <div class="flex items-center justify-between mb-3">
-            <h3 class="text-sm font-semibold text-amber-400">商品、VIX 恐慌與加密貨幣</h3>
+            <h3 class="text-sm font-semibold text-amber-400">商品、VIX 與加密貨幣 <span class="text-[11px] font-normal text-gray-400">(Yahoo)</span></h3>
             <span id="commodities-date" class="text-xs text-gray-300 font-mono">--</span>
           </div>
           <div id="commodities-list" class="space-y-2"></div>
@@ -195,7 +195,7 @@
         <!-- 亞股與美股期指 -->
         <div class="bg-[#111827] border border-gray-800 rounded-xl p-3.5 sm:p-4">
           <div class="flex items-center justify-between mb-3">
-            <h3 class="text-sm font-semibold text-purple-400">日韓股市、半導體與期指</h3>
+            <h3 class="text-sm font-semibold text-purple-400">日韓股市、半導體與期指 <span class="text-[11px] font-normal text-gray-400">(Yahoo)</span></h3>
             <span id="indices-date" class="text-xs text-gray-300 font-mono">--</span>
           </div>
           <div id="indices-list" class="space-y-2"></div>
@@ -209,7 +209,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h2 class="text-base sm:text-lg font-semibold text-white">5. 每日財經與科技快訊</h2>
-            <span class="text-xs px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-400 border border-blue-500/30">Google News RSS</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-400 border border-blue-500/30">Google News RSS（含 Yahoo 股市、數位時代）</span>
           </div>
           <span id="news-updated" class="text-xs sm:text-sm text-gray-200 font-mono inline-block mt-1">更新時間：--</span>
         </div>
@@ -226,7 +226,7 @@
     </section>
 
     <footer class="text-center text-xs text-gray-500 pt-4 border-t border-gray-800">
-      資料來源：Yahoo Finance / 臺灣證券交易所官方公開資訊 / Google News RSS
+      資料來源：CNBC OTC（美債近即時） / Yahoo Finance（外匯、商品、期指） / 臺灣證券交易所（盤後籌碼） / Google News RSS（Yahoo 股市、數位時代等）
     </footer>
   </div>
 
@@ -243,11 +243,11 @@
     const MARKET_DEFS = {
       'USD/TWD': { label: '美元 / 台幣', keys: ['USD/TWD'] },
       'JPY/TWD': { label: '日圓 / 台幣', keys: ['JPY/TWD'] },
-      'US6M': { label: '美債 6M (短債參考)', keys: ['US6M'] },
-      'US2Y': { label: '美債 2Y 期貨殖利率', keys: ['US2Y'] },
-      'US5Y': { label: '美債 5Y 殖利率', keys: ['US5Y'] },
-      'US10Y': { label: '美債 10Y 殖利率', keys: ['US10Y'] },
-      'US20Y': { label: '美債 20-30Y 殖利率', keys: ['US20Y'] },
+      'US6M': { label: '美債 6M (US6M)', keys: ['US6M'] },
+      'US2Y': { label: '美債 2Y (US2Y)', keys: ['US2Y'] },
+      'US5Y': { label: '美債 5Y (US5Y)', keys: ['US5Y'] },
+      'US10Y': { label: '美債 10Y (US10Y)', keys: ['US10Y'] },
+      'US20Y': { label: '美債 20Y (US20Y)', keys: ['US20Y'] },
       'GCMAIN': { label: '黃金期貨 (GC=F)', keys: ['GCMAIN', 'GOLD'] },
       'CLMAIN': { label: '原油期貨 (CL=F)', keys: ['CLMAIN', 'OIL'] },
       'VIX': { label: '恐慌指數 (VIX)', keys: ['VIX'] },
@@ -535,12 +535,16 @@
 
         if (!info) {
           return `
-            <div class="bg-gray-900/70 border border-gray-800 rounded-xl p-3.5 flex items-center justify-between">
+            <div class="bg-gray-900/70 border border-gray-800 rounded-xl p-3.5 flex items-center justify-between gap-2">
               <div>
                 <span class="font-mono font-bold text-white mr-2">${code}</span>
                 <span class="text-xs text-gray-500">無資料 / 非上市股</span>
               </div>
-              <button onclick="removeStock('${code}')" class="text-xs text-gray-500 hover:text-red-400 px-2 py-1">移除</button>
+              <div class="flex items-center gap-3 shrink-0">
+                <a href="${wantgooUrl}" target="_blank" class="text-xs text-blue-400 hover:underline">資券 ↗</a>
+                <a href="${wantgooTechUrl}" target="_blank" class="text-xs text-cyan-400 hover:underline">技術 ↗</a>
+                <button onclick="removeStock('${code}')" class="text-xs text-gray-500 hover:text-red-400">移除</button>
+              </div>
             </div>
           `;
         }
@@ -594,10 +598,10 @@
             <!-- 第三排：技術指標 + 連結與移除 -->
             <div class="flex items-center justify-between pt-1">
               ${techPart}
-                <div class="flex items-center gap-3 shrink-0">
-                  <a href="${wantgooUrl}" target="_blank" class="text-xs text-blue-400 hover:underline">資券 ↗</a>
-                  <a href="${wantgooTechUrl}" target="_blank" class="text-xs text-cyan-400 hover:underline">技術 ↗</a>
-                  <button onclick="removeStock('${code}')" class="text-xs text-gray-500 hover:text-red-400">移除</button>
+              <div class="flex items-center gap-3 shrink-0">
+                <a href="${wantgooUrl}" target="_blank" class="text-xs text-blue-400 hover:underline">資券 ↗</a>
+                <a href="${wantgooTechUrl}" target="_blank" class="text-xs text-cyan-400 hover:underline">技術 ↗</a>
+                <button onclick="removeStock('${code}')" class="text-xs text-gray-500 hover:text-red-400">移除</button>
               </div>
             </div>
           </div>
