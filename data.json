@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29 18:16:08 CST",
+  "updated_at": "2026-12-29 18:20:20 CST",
   "twse_date": "20261229",
   "markets": {},
   "twse_macro": {
@@ -18887,17 +18887,17 @@
   "news": [
     {
       "category": "finance",
-      "title": "【Follow法人】外資買盤回來了！今買超224億元 連4日加碼近600億元 - Yahoo股市",
-      "source": "Yahoo股市",
-      "pub_date": "Tue, 29 Dec 2026 07:03:48 GMT",
-      "link": "https://news.google.com/rss/articles/CBMijgNBVV95cUxPNFBqT1hNaFJ4WVVZX2ZFWkt3NC1NOHM2V0RQUFpDdm80enc3UXBiVGMwTWdxSkxWYi0wbU5OeGhjRWpLWENFZjRsX2VjeXJ1OGhVbUgwZFlja0JhRm5CeDlnTGI4bkZBZ3JaYVhMazdIZndaTEl6Q3liOWwyQXBLc0w4cmFMeUNQVnlXVmowTDJCSVhkQTFDaFdWVWVEQXB5dE5xcktscV9JRnp0QUI1NDEzcVNqOXJGVjVOOWE3TVBkYkdnM3kxYUp2UVRITy10RVF0eDBJOERQeEY5NFY2M2JmTnZmNmlRQVhzcTZxN2ZPTzRBV1JHZlBiRXBIX3pGVGxtRWhTdHdkaUVpX3hKLWhmMVNFS0J4VkJPay1ubFFiYURxZnJFa2JZTUFtWjE0M05PUnNtWi1Oa195MTlXOVByZ2tLMmpsTGE0dkZGSVhoWEFlMzROYjRGS3NFcDdXZW1xM2NvSC1EUlpBRER1Qm5IMUlieXV0eUNfQTNjSjZwakNNX2JEMEx1VlRWUQ?oc=5"
-    },
-    {
-      "category": "finance",
       "title": "三大法人買賣超 – 外資買超(2454)聯發科、(2317)鴻海，投信買超(8299)群聯、(3653)健策，法人合計買超378.42億元 - 永豐金證券",
       "source": "永豐金證券",
       "pub_date": "Tue, 29 Dec 2026 08:45:10 GMT",
       "link": "https://news.google.com/rss/articles/CBMixwRBVV95cUxOSDNpckkzLXpnUU0wNzVmVG1oSm9ET0dBYmVzR0hNNnJrZ2hLcmJ4NDk1ekEwcDJEWGJfQWRCdjdtdE5idmhoYUtWbVVSYWw4RGpwWnZDQ1VTa2tMdnlRb0FTai0tSjYwZzAyZWcyMFlfQ2xGUENXSFJNVHhBM29ETUVja1dlSXR2eEx1blAwcXdkSUwzN3dROHhORGk3eVR0a1RUUFpiRmFlYmt1ZE5tTkJYbFI3U1MzN3d4LWZyb3BoRE9vM25wdXZiOHZIcHVaczY0SGNWOTZLRmh0c20tTEdkOWhVdkhMVER4T19UMVRGUjNtbERCUHF3TTZ5WTNaT3pNaHREd0ViXzNISWhqQ25rU20tdF9mN0dESjZXUHNxQ0V0cE5NZzFPY1F6V280dlBrMlFUZnNOOWtRLWRSNnV1dGtMSnhnLXdQcnlaTHp4WGZ5OUwtazkyUUJqcXFwTkM0cGFoeUU0d29aTGhaM0xaVDI3bDMwWVB0N2x4WW84Tk9YT2pqRk9aa0FTUmw0alM2ZmVGV3hYb0d3VEluaUEtdkdVSUFuMXpqbGlpbnJfN05yVTZoUDRvU3plOEUySzVsWmNZZ2h1UXdraDhJUHEybkFUY25IWVdRU3JISm1Pb3hDRXY5M295dWticmVFcDU2TW53YUtzZldtZEs4TjN4ZFROODRLenBNQS10NVBrMy0weS1MU01hcWRPeEN0ZktzTi1iZ1l3clZSQnpFMnBxdzRrMVYtNk5ta2x3RFZBMHBWbE9r?oc=5"
+    },
+    {
+      "category": "finance",
+      "title": "【Follow法人】外資買盤回來了！今買超224億元 連4日加碼近600億元 - Yahoo股市",
+      "source": "Yahoo股市",
+      "pub_date": "Tue, 29 Dec 2026 07:03:48 GMT",
+      "link": "https://news.google.com/rss/articles/CBMijgNBVV95cUxPNFBqT1hNaFJ4WVVZX2ZFWkt3NC1NOHM2V0RQUFpDdm80enc3UXBiVGMwTWdxSkxWYi0wbU5OeGhjRWpLWENFZjRsX2VjeXJ1OGhVbUgwZFlja0JhRm5CeDlnTGI4bkZBZ3JaYVhMazdIZndaTEl6Q3liOWwyQXBLc0w4cmFMeUNQVnlXVmowTDJCSVhkQTFDaFdWVWVEQXB5dE5xcktscV9JRnp0QUI1NDEzcVNqOXJGVjVOOWE3TVBkYkdnM3kxYUp2UVRITy10RVF0eDBJOERQeEY5NFY2M2JmTnZmNmlRQVhzcTZxN2ZPTzRBV1JHZlBiRXBIX3pGVGxtRWhTdHdkaUVpX3hKLWhmMVNFS0J4VkJPay1ubFFiYURxZnJFa2JZTUFtWjE0M05PUnNtWi1Oa195MTlXOVByZ2tLMmpsTGE0dkZGSVhoWEFlMzROYjRGS3NFcDdXZW1xM2NvSC1EUlpBRER1Qm5IMUlieXV0eUNfQTNjSjZwakNNX2JEMEx1VlRWUQ?oc=5"
     },
     {
       "category": "finance",
@@ -18915,17 +18915,17 @@
     },
     {
       "category": "finance",
+      "title": "富達觀點｜不只美股、不只股債，打造新一代多元資產配置 - 鉅亨買基金",
+      "source": "鉅亨買基金",
+      "pub_date": "Tue, 29 Dec 2026 08:20:32 GMT",
+      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOVS1XZnN3OVZEYlllLWRVVzI1dUhCS3lTeTBhb2RVTGJsUzdRby14bGdWRDhtTkMxSmxQamg3eXFGbVNIVGJKN0prSkVsSDVLOFFJWnF4bEVwbGRZX0JaUkhGekJTMHMzUzlMdjlsME93UGZYRUR6RFdPdVFGenU5UkFsN0xabTVBZTQ5VERwdUhGem54OU9fZFBB?oc=5"
+    },
+    {
+      "category": "finance",
       "title": "美軍襲擊古巴！美股三大指數收黑、費半逆漲0.84% 台指期夜盤飆644點 - Yahoo股市",
       "source": "Yahoo股市",
       "pub_date": "Mon, 28 Dec 2026 23:10:00 GMT",
       "link": "https://news.google.com/rss/articles/CBMilANBVV95cUxOZVdneDdqNnZReGZZa1hvYjUxbjB0X2w1Sng2Q0diSkREZEhjSjF0dVRzUnRlMlpuRm94OG5PZDY5cGNwV25nemx5bGVERG9uYU9xOVRuMnQ4VkprdVVqc08yaGxOU2ZiQ05EN0tvVHhSemNYQWd3YWc1b2YzaUV3MUFLT2F0a256R01IeGYwcVlTNUVaMGxKbnZVallDRFFFZHIyVkJfOGZhQkttcjlKVGM1Q2V5ZU1LR1J1N1lpa1ZXWVFqbWNJa3dwUUpNZDlBdktFTGJITG1ZY1NFQkJYRU0tWjhjZkY1NFZ6TWpkM0dVUlpVSU9mMFFtcFNJVmJjM2hWR0tMT1VBQ0FkbGVPZTViWkNhMjVzWGdaVTQ4NlNQeGktR2dGc05XMXJ1YWZKR05BX1NGQW9EU0Z1eGRJTDYxOG9nQ2VyZWQtMTJHVnBuZzJ5bkFJVVFxTlFBSmQ3U3RkcmxwQkZ3eFRIZEpnUVh2OEJ1T2otUTV6M2h3clY2REQtTW9RUnB6LS1kT2kwMGVMdQ?oc=5"
-    },
-    {
-      "category": "finance",
-      "title": "【1229台股盤後】權值領軍反彈近千點、矽晶圓與ABF載板強攻！量能未顯著放大仍屬弱勢反彈，投本比鎖定【聖暉*】【家登】【宏碁】｜豐雲學堂2026 年 12 月 - 永豐金證券",
-      "source": "永豐金證券",
-      "pub_date": "Tue, 29 Dec 2026 09:26:40 GMT",
-      "link": "https://news.google.com/rss/articles/CBMitwVBVV95cUxOdHk2VjFXbVhTaGF4UjEtT3NBbUtTVGhnZVYxNXZSS2RBZFJLdTFoVlVYbU5jc3RWTm92UWhBNy1yOUNCODAxa0paRTFiNjk5WkVzd2Z1UTlpMk4xSmN3VnRfSWFlRElnZnZTNE04S1l1MkxqX1gwOWMtd010TzYtU3N6c0dMTV9TSWhXTkdQVkxBZ21XNVBISlRQbWRRUlAzc0V0eVZzZlZwV2VXTDQxa0dMYnlIOUh3dHBrSV9UX2lPS1dZQ3ZTVk5nOVZlckRWRXlNbmlyYkpNOGplVVA4RFVQVE9iNFB4cmxDNkdvclVJNDhaQktxTV9pVFllck1INnBCUG43NHJpMUdfSVFlSXZ3SWZQQ0NJb3pCdHcxc1lfNlNDdy00LWhyRE9QUjZwVkVsRGNuN2I5WGNaMDREQW1IejU1STQ1QlljeHpMay11Z3RWZFE5UlNqVFpVWlRRTEh0d2xRU3U5YXNTZEUzcW1pYzNRYjlyaGk3OXJKLXFzTzhCdExwZWhXZXZJVUR3Q3ZRcl8waU5CZUphOTRaanR4dWVybHdDWFNDcGY3ZDBPeDJEbGc2eF9DdWQ4S1hTc3FJVHA1V2lwQ0xTZWRtSzBkdndEc0hCVXN1STRmX0htc2k1RVNOcENwSGlCc2ZsRnVPU0Rrd1NRcGF3WWl4dWowaHo1Y2FVZHVRakFvRnEwRjFmOHlsbS1hZGQyTUp6em0wUGNoOXhVUHJnVFdET0lOOTJEdDJMZ2dqOVlYeHdJeXBNRTlIMmRoNGVTNEpUQV9LamhLbnNZeElwVlRpRTh1YUdVcjNXZEtWbjNQZnA0WUVuaDhNMFlnTFA3UmJIU3lYa0x6ZTFfWTFEN2IzQlA4S3FOc1pSSWRFNHQ3eDR4em1zRTg4NF9LSDFWYm9nRXpOXzVZMA?oc=5"
     },
     {
       "category": "finance",
@@ -19010,48 +19010,6 @@
       "source": "自由財經",
       "pub_date": "Tue, 29 Dec 2026 08:10:17 GMT",
       "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9VSUphTmI5Q29oUUtBSHpNWFZScGZLdzdkd0o1NUNuYU9zbHNaZThpclpfdklpd0RIcHF4UkgzLWRWM210MjBIUUV2MTBydmh5NUozQUlHbkU0TjN3VkVV0gFkQVVfeXFMUGdEU09qZWdza3BfdC1MbE5zd3NmY2J6c2hzanRjdWRGWHR1dE5LNHh2UWRIOXBzM0ZyckN2QnlKY2hfS1RGNnZjQjZhQ25FTGk3VkN5Vjd2cGt3SWVtMFR6bEw3NQ?oc=5"
-    },
-    {
-      "category": "tech",
-      "title": "記者茶水間250.份內做好只有 70 分！揭密台積電「地獄級」內部競賽與年薪 400 萬背後的生存法則 - 數位時代",
-      "source": "數位時代",
-      "pub_date": "Mon, 28 Dec 2026 01:58:42 GMT",
-      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9CdGhHalFPazBwaFdtX1NWRnZaMi1jNGd1cDRnbWxYN0RJOFRPQzFnaVZiVnpsNVpNc09QYUQweDNCWTg1ZHBpeEhFX3hsVm9SeG95S01Xejl2NU8tZ2VEWjdDaFZVNlE1ODR4dTJKYjFyV2NS?oc=5"
-    },
-    {
-      "category": "tech",
-      "title": "每個月報帳好麻煩？4步驟用Claude、ChatGPT，讓AI學會你的工作流程 - 數位時代",
-      "source": "數位時代",
-      "pub_date": "Mon, 28 Dec 2026 16:06:16 GMT",
-      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPUUk3YXV6bGkyZjV3aTdCZUZHNm1weUhHc2N5N0lrN1J1NFZwQlpDQ3FNTlNRMjBIbU84V2NZOXpFUXJsQVFTcmdrYzlDbnU1WjZWcXRpWFRONTJ6eGlRM040czNhejQ2c1ZmOGR2cGd4Sm5lOFZKRm4wa0hCLTRhNnJxYWI?oc=5"
-    },
-    {
-      "category": "tech",
-      "title": "連資安公司CEO都得親自救火，AI如何改變攻防規則？ - 數位時代",
-      "source": "數位時代",
-      "pub_date": "Thu, 24 Dec 2026 08:01:06 GMT",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5XTVdKcGNBWFFoTnBJX3BwZVUwd1RxYXB3MXRkcDZYU3JiQ01YZDljcFN2aUp2SmFWRlVwSC04QTcyNlBVdks0LUZydEtHUFFRSVE?oc=5"
-    },
-    {
-      "category": "tech",
-      "title": "繞地22小時精準夾回！SpaceX星艦第16次試飛，首度完整回收太空船與助推器 - 數位時代",
-      "source": "數位時代",
-      "pub_date": "Wed, 23 Dec 2026 02:45:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOSlNQZXByU2RCeFdoOVZsTGRaLTFyUnZ2OTRUUEphaXA3MXg0Q1V3czlaZk83NmNFT3dUNEpxM291QXMxaG9KSVYyWnFFdFN4VGEwQ0dHZEsxWlF5ZFloX2U4cXVVdjg0ZEs2Mi12TC1tWWRyanBHMS1UQ2RKMHBCemxBYjY?oc=5"
-    },
-    {
-      "category": "tech",
-      "title": "Google公開年度AI技巧大全！找便宜機票、AI修圖、整理信件，70個實用功能一次看 - 數位時代",
-      "source": "數位時代",
-      "pub_date": "Thu, 24 Dec 2026 01:30:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE44Z2ZnZUtxZGhCYzhmUXRDUFhvN2FjRmxXMHJnc3ZoMFVtZFNTblQyTlV1cEtYcDhzb2p2Q01Tc05fcFQ3T3NnZGdKMlVnUEdxNDNpLXBiWnQwb1hqNGhGREM1b0w0eHowd2c?oc=5"
-    },
-    {
-      "category": "tech",
-      "title": "LOPIA 2027年布局7個新地點！總座才喊物流「接近極限」，哪來的本錢繼續開？ - 數位時代",
-      "source": "數位時代",
-      "pub_date": "Tue, 29 Dec 2026 05:46:22 GMT",
-      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQTThnVTMxM1NYWkdoVDRvcmtlNkRVQ1hZbEFEbVhXbURUd2N0NEFfWUR2clFKaTV0Q0dsbWdZaHhQRjJpdVFULVR0Y0NLbHJUOXhmVVczajhBazVyZF9YZkZYOXZwcDhZNVdrMkVoajFHMU0zWDZZZ0xVSEFOZWVoNEdNVmlQQTZjWjRMLUJGN2MwR1dtbGc?oc=5"
     }
   ]
 }
