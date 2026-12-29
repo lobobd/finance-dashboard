@@ -45,9 +45,9 @@
     <header class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 border-b border-gray-800 pb-4">
       <div>
         <h1 class="text-2xl font-bold tracking-tight text-white">全球金融與台股外資籌碼監控</h1>
-        <p class="text-sm text-gray-400 mt-1">
+        <p class="text-sm text-gray-300 mt-1">
           資料狀態：<span id="data-status" class="text-yellow-400">正在讀取 data.json...</span>
-          ｜ 爬蟲執行時間：<span id="updated-at" class="text-gray-300 font-mono">--</span>
+          ｜ 爬蟲執行時間：<span id="updated-at" class="text-gray-100 font-mono text-sm">--</span>
         </p>
       </div>
       <div class="flex flex-wrap items-center gap-2">
@@ -70,11 +70,11 @@
     <section>
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
         <div>
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
             <h2 class="text-lg font-semibold text-white">1. 外匯走勢（USD/TWD、JPY/TWD）</h2>
-            <span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">近即時 / 延遲</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">近即時 / 延遲</span>
           </div>
-          <span id="forex-date" class="text-xs text-gray-400 font-mono">資料日期：--</span>
+          <span id="forex-date" class="text-sm text-gray-200 font-mono inline-block mt-1">資料日期：--</span>
         </div>
         <div class="flex gap-3 text-xs">
           <a href="https://invest.cnyes.com/forex/detail/USDTWD/history" target="_blank" class="text-blue-400 hover:underline">鉅亨網 USD/TWD ↗</a>
@@ -89,11 +89,11 @@
     <!-- 2. 台股大盤三大法人買賣超 -->
     <section class="bg-[#111827] border border-gray-800 rounded-xl p-5">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
           <h2 class="text-lg font-semibold text-white">2. 台股大盤三大法人買賣超（當日）</h2>
-          <span class="text-[11px] px-2 py-0.5 rounded-full bg-gray-700/60 text-gray-300 border border-gray-600/40">盤後結算</span>
+          <span class="text-xs px-2 py-0.5 rounded-full bg-gray-700/60 text-gray-300 border border-gray-600/40">盤後結算</span>
         </div>
-        <span id="twse-date" class="text-xs text-gray-400 font-mono">資料日期：--</span>
+        <span id="twse-date" class="text-sm text-gray-200 font-mono">資料日期：--</span>
       </div>
       <div class="overflow-x-auto">
         <table class="w-full text-sm text-left">
@@ -116,12 +116,12 @@
     <section class="bg-[#111827] border border-gray-800 rounded-xl p-5">
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
         <div>
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
             <h2 class="text-lg font-semibold text-white">3. 自選個股外資與三大法人動向</h2>
-            <span class="text-[11px] px-2 py-0.5 rounded-full bg-gray-700/60 text-gray-300 border border-gray-600/40">盤後結算</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-gray-700/60 text-gray-300 border border-gray-600/40">盤後結算</span>
           </div>
-          <p class="text-xs text-gray-400 mt-0.5">
-            <span id="stocks-date" class="font-mono text-gray-300">資料日期：--</span>
+          <p class="text-xs text-gray-400 mt-1">
+            <span id="stocks-date" class="font-mono text-sm text-gray-200">資料日期：--</span>
             ｜ 點擊「玩股網」可進一步核對資券變化（清單自動儲存於本機）
           </p>
         </div>
@@ -164,18 +164,18 @@
     <!-- 4. 全球資產、美債殖利率、商品與期指 -->
     <section>
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
           <h2 class="text-lg font-semibold text-white">4. 全球資產、美債殖利率、商品與美亞股期指</h2>
-          <span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">開盤中近即時 / 延遲</span>
+          <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">開盤中近即時 / 延遲</span>
         </div>
-        <span id="global-date" class="text-xs text-gray-400 font-mono">最新交易日參考：--</span>
+        <span id="global-date" class="text-sm text-gray-200 font-mono">最新交易日參考：--</span>
       </div>
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <!-- 美債 -->
         <div class="bg-[#111827] border border-gray-800 rounded-xl p-4">
           <div class="flex items-center justify-between mb-3">
             <h3 class="text-sm font-semibold text-blue-400">美國國債殖利率 (參考)</h3>
-            <span id="bonds-date" class="text-[11px] text-gray-500 font-mono">--</span>
+            <span id="bonds-date" class="text-xs text-gray-300 font-mono">--</span>
           </div>
           <div id="bonds-list" class="space-y-2.5"></div>
         </div>
@@ -183,7 +183,7 @@
         <div class="bg-[#111827] border border-gray-800 rounded-xl p-4">
           <div class="flex items-center justify-between mb-3">
             <h3 class="text-sm font-semibold text-amber-400">商品、VIX 恐慌與加密貨幣</h3>
-            <span id="commodities-date" class="text-[11px] text-gray-500 font-mono">--</span>
+            <span id="commodities-date" class="text-xs text-gray-300 font-mono">--</span>
           </div>
           <div id="commodities-list" class="space-y-2.5"></div>
         </div>
@@ -191,7 +191,7 @@
         <div class="bg-[#111827] border border-gray-800 rounded-xl p-4">
           <div class="flex items-center justify-between mb-3">
             <h3 class="text-sm font-semibold text-purple-400">日韓股市、半導體與期指</h3>
-            <span id="indices-date" class="text-[11px] text-gray-500 font-mono">--</span>
+            <span id="indices-date" class="text-xs text-gray-300 font-mono">--</span>
           </div>
           <div id="indices-list" class="space-y-2.5"></div>
         </div>
@@ -205,7 +205,6 @@
 
   <script>
     const DEFAULT_WATCHLIST = ['2330', '3037', '2317', '2308', '2454', '2059', '3008', '2383', '2368'];
-    // 👇 請把下方網址換成你自己的 Cloudflare Worker 網址
     const WORKER_URL = 'https://market-proxy.lobo-b2ul.workers.dev';
     let globalData = null;
 
@@ -283,11 +282,13 @@
         if (!item) {
           return `<div class="bg-[#111827] border border-gray-800 rounded-xl p-4 text-gray-500">${label}：暫無資料</div>`;
         }
-        const dateTag = item.date ? `<span class="text-[11px] text-gray-500 font-mono ml-2">${item.date}</span>` : '';
+        const dateTag = item.date
+          ? `<span class="text-xs font-mono text-gray-200 bg-gray-800/80 px-1.5 py-0.5 rounded ml-2">${item.date}</span>`
+          : '';
         return `
           <div class="bg-[#111827] border border-gray-800 rounded-xl p-5 flex items-center justify-between">
             <div>
-              <div class="text-sm text-gray-400">${label}${dateTag}</div>
+              <div class="text-sm text-gray-300 flex items-center">${label}${dateTag}</div>
               <div class="text-3xl font-bold font-mono text-white mt-1">${item.price}</div>
             </div>
             <div class="px-3 py-1 rounded-full text-sm font-semibold font-mono ${getBadgeClass(item.change_pct)}">
@@ -315,9 +316,9 @@
         const shortDate = item.date ? item.date.slice(5) : '';
         return `
           <div class="flex justify-between items-center text-sm py-1.5 border-b border-gray-800/60 last:border-0">
-            <div class="flex items-center gap-1.5 min-w-0">
-              <span class="text-gray-300 truncate">${label}</span>
-              ${shortDate ? `<span class="text-[10px] font-mono text-gray-500 shrink-0">${shortDate}</span>` : ''}
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-gray-200 truncate">${label}</span>
+              ${shortDate ? `<span class="text-xs font-mono text-gray-200 bg-gray-800/80 px-1.5 py-0.5 rounded shrink-0">${shortDate}</span>` : ''}
             </div>
             <div class="flex items-center gap-3 font-mono shrink-0">
               <span class="text-white font-medium">${item.price}</span>
