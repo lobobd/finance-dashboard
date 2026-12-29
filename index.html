@@ -480,6 +480,23 @@
       renderMarketList('indices-list', 'indices-date', ['NIKKEI', 'KOSPI', 'TSM', 'NVDA', 'SOX', 'NQMAIN', 'ESMAIN'], markets);
     }
 
+       const LIVE_CACHE_KEY = 'global_markets_cache';
+
+    function saveMarketsCache(markets, fetchedAt) {
+      if (markets && Object.keys(markets).length > 0) {
+        localStorage.setItem(LIVE_CACHE_KEY, JSON.stringify({ markets, fetchedAt }));
+      }
+    }
+
+    function loadMarketsCache() {
+      try {
+        const raw = localStorage.getItem(LIVE_CACHE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
     async function loadData() {
       const statusEl = document.getElementById('data-status');
       const updatedEl = document.getElementById('updated-at');
@@ -499,7 +516,21 @@
         const twDate = data.twse_date || (data.twse_macro && data.twse_macro.date) || '';
         document.getElementById('stocks-date').textContent = `資料日期：${fmtTwDate(twDate)}`;
 
-        updateGlobalSections(data.markets || {}, false);
+        // 關鍵修正：如果 data.json 裡的 markets 是空的，就自動沿用上一次成功更新的快取紀錄
+        const fileMarkets = data.markets || {};
+        if (Object.keys(fileMarkets).length > 0) {
+          updateGlobalSections(fileMarkets, false);
+          saveMarketsCache(fileMarkets, data.updated_at || '');
+        } else {
+          const cached = loadMarketsCache();
+          if (cached && cached.markets) {
+            updateGlobalSections(cached.markets, true);
+            statusEl.textContent = `已連線 data.json（第 1、4 區沿用上次更新 ${cached.fetchedAt || ''}）`;
+          } else {
+            updateGlobalSections({}, false);
+          }
+        }
+
         renderMacro(data.twse_macro);
         renderStocks();
       } catch (err) {
@@ -525,11 +556,16 @@
         const res = await fetch(`${WORKER_URL}?t=${Date.now()}`);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const liveData = await res.json();
+        const liveMarkets = liveData.markets || {};
 
-        updateGlobalSections(liveData.markets || {}, true);
-
-        statusEl.textContent = `第 1、4 區已即時更新（${liveData.fetched_at}）`;
-        statusEl.className = 'text-emerald-400';
+        if (Object.keys(liveMarkets).length > 0) {
+          saveMarketsCache(liveMarkets, liveData.fetched_at);
+          updateGlobalSections(liveMarkets, true);
+          statusEl.textContent = `第 1、4 區已即時更新（${liveData.fetched_at}）`;
+          statusEl.className = 'text-emerald-400';
+        } else {
+          throw new Error('Worker 回傳空資料');
+        }
       } catch (err) {
         statusEl.textContent = `即時更新失敗（${err.message}）`;
         statusEl.className = 'text-red-400';
@@ -538,7 +574,7 @@
         liveBtn.textContent = '⚡ 即時更新全球報價';
       }
     }
-
+    
     document.getElementById('add-stock-form').addEventListener('submit', (e) => {
       e.preventDefault();
       const input = document.getElementById('stock-code-input');
