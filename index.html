@@ -611,9 +611,10 @@
 
     function renderNews() {
       const container = document.getElementById('news-list');
-      const filtered = currentNewsFilter === 'all'
-        ? currentNews
-        : currentNews.filter(n => n.category === currentNewsFilter);
+      const filtered = (currentNewsFilter === 'all'
+        ? [...currentNews]
+        : currentNews.filter(n => n.category === currentNewsFilter)
+      ).sort((a, b) => (Date.parse(b.pub_date) || 0) - (Date.parse(a.pub_date) || 0));
 
       if (!filtered || filtered.length === 0) {
         container.innerHTML = `<div class="text-sm text-gray-500 py-6 text-center col-span-full">目前無新聞資料，請點選「⚡ 即時報價＋新聞」取得最新快訊。</div>`;
