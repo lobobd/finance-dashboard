@@ -39,6 +39,7 @@ def fetch_global_markets():
                 result[name] = {
                     "price": round(close, 4 if "TWD" in name else 2),
                     "change_pct": round(pct, 2),
+                    "date": data_date,
                 }
         except Exception as e:
             print(f"[WARN] {name} ({ticker}) 抓取失敗: {e}")
@@ -277,6 +278,7 @@ def main():
 
     payload = {
         "updated_at": NOW.strftime("%Y-%m-%d %H:%M:%S CST"),
+        "twse_date": target_date,
         "markets": fetch_global_markets(),
         "twse_macro": macro,
         "twse_stocks": stocks,
