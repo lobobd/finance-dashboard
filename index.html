@@ -42,7 +42,7 @@
   <div class="max-w-7xl mx-auto space-y-6">
 
     <!-- Header -->
-    <header class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-gray-800 pb-4">
+    <header class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 border-b border-gray-800 pb-4">
       <div>
         <h1 class="text-2xl font-bold tracking-tight text-white">全球金融與台股外資籌碼監控</h1>
         <p class="text-sm text-gray-400 mt-1">
@@ -50,12 +50,18 @@
           ｜ 爬蟲執行時間：<span id="updated-at" class="text-gray-300 font-mono">--</span>
         </p>
       </div>
-      <div class="flex items-center gap-3">
+      <div class="flex flex-wrap items-center gap-2">
         <button id="toggle-color-btn" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-gray-800 hover:bg-gray-700 border border-gray-700 transition">
           目前：台股紅漲綠跌（點此切換）
         </button>
         <button id="reload-btn" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-blue-600 hover:bg-blue-500 text-white transition">
-          重新整理資料
+          重新讀取 data.json
+        </button>
+        <button id="live-btn" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white transition">
+          ⚡ 即時更新全球報價
+        </button>
+        <button id="hard-reload-btn" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-amber-600 hover:bg-amber-500 text-white transition" title="強制重新載入最新網頁版面">
+          🔄 強制重整網頁
         </button>
       </div>
     </header>
@@ -199,6 +205,8 @@
 
   <script>
     const DEFAULT_WATCHLIST = ['2330', '3037', '2317', '2308', '2454', '2059', '3008', '2383', '2368'];
+    // 👇 請把下方網址換成你自己的 Cloudflare Worker 網址
+    const WORKER_URL = 'https://market-proxy.lobo-b2ul.workers.dev';
     let globalData = null;
 
     // 支援多個可能的 key 別名，並維持 Yahoo Finance 原始標籤
@@ -452,6 +460,25 @@
       renderStocks();
     };
 
+    function updateGlobalSections(markets, isLive = false) {
+      const suffix = isLive ? '（即時更新）' : '';
+      const usdItem = getMarketItem(markets, 'USD/TWD');
+      const jpyItem = getMarketItem(markets, 'JPY/TWD');
+      const forexDate = (usdItem && usdItem.date) || (jpyItem && jpyItem.date) || '--';
+      document.getElementById('forex-date').textContent = `資料日期：${forexDate}${suffix}`;
+
+      const nqItem = getMarketItem(markets, 'NQMAIN');
+      const soxItem = getMarketItem(markets, 'SOX');
+      const tsmItem = getMarketItem(markets, 'TSM');
+      const globalDate = (nqItem && nqItem.date) || (soxItem && soxItem.date) || (tsmItem && tsmItem.date) || '--';
+      document.getElementById('global-date').textContent = `最新交易日參考：${globalDate}${suffix}`;
+
+      renderForex(markets);
+      renderMarketList('bonds-list', 'bonds-date', ['US6M', 'US2Y', 'US5Y', 'US10Y', 'US20Y'], markets);
+      renderMarketList('commodities-list', 'commodities-date', ['GCMAIN', 'CLMAIN', 'VIX', 'BTC'], markets);
+      renderMarketList('indices-list', 'indices-date', ['NIKKEI', 'KOSPI', 'TSM', 'NVDA', 'SOX', 'NQMAIN', 'ESMAIN'], markets);
+    }
+
     async function loadData() {
       const statusEl = document.getElementById('data-status');
       const updatedEl = document.getElementById('updated-at');
@@ -468,33 +495,46 @@
         statusEl.className = 'text-emerald-400';
         updatedEl.textContent = data.updated_at || '--';
 
-        const markets = data.markets || {};
-
-        // 更新各區實際資料日期
         const twDate = data.twse_date || (data.twse_macro && data.twse_macro.date) || '';
         document.getElementById('stocks-date').textContent = `資料日期：${fmtTwDate(twDate)}`;
 
-        const usdItem = getMarketItem(markets, 'USD/TWD');
-        const jpyItem = getMarketItem(markets, 'JPY/TWD');
-        const forexDate = (usdItem && usdItem.date) || (jpyItem && jpyItem.date) || '--';
-        document.getElementById('forex-date').textContent = `資料日期：${forexDate}`;
-
-        const nqItem = getMarketItem(markets, 'NQMAIN');
-        const soxItem = getMarketItem(markets, 'SOX');
-        const tsmItem = getMarketItem(markets, 'TSM');
-        const globalDate = (nqItem && nqItem.date) || (soxItem && soxItem.date) || (tsmItem && tsmItem.date) || '--';
-        document.getElementById('global-date').textContent = `最新交易日參考：${globalDate}`;
-
-        renderForex(markets);
-        renderMarketList('bonds-list', 'bonds-date', ['US6M', 'US2Y', 'US5Y', 'US10Y', 'US20Y'], markets);
-        renderMarketList('commodities-list', 'commodities-date', ['GCMAIN', 'CLMAIN', 'VIX', 'BTC'], markets);
-        renderMarketList('indices-list', 'indices-date', ['NIKKEI', 'KOSPI', 'TSM', 'NVDA', 'SOX', 'NQMAIN', 'ESMAIN'], markets);
+        updateGlobalSections(data.markets || {}, false);
         renderMacro(data.twse_macro);
         renderStocks();
       } catch (err) {
         statusEl.textContent = `讀取失敗（${err.message}）`;
         statusEl.className = 'text-red-400';
         console.error('載入 data.json 失敗:', err);
+      }
+    }
+
+    async function fetchLiveMarkets() {
+      const statusEl = document.getElementById('data-status');
+      const liveBtn = document.getElementById('live-btn');
+      if (!WORKER_URL || WORKER_URL.includes('你的帳號')) {
+        alert('請先在 index.html 中的 WORKER_URL 填入你的 Cloudflare Worker 網址！');
+        return;
+      }
+      try {
+        liveBtn.disabled = true;
+        liveBtn.textContent = '更新中...';
+        statusEl.textContent = '正在透過 Cloudflare Worker 取得即時報價...';
+        statusEl.className = 'text-yellow-400';
+
+        const res = await fetch(`${WORKER_URL}?t=${Date.now()}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const liveData = await res.json();
+
+        updateGlobalSections(liveData.markets || {}, true);
+
+        statusEl.textContent = `第 1、4 區已即時更新（${liveData.fetched_at}）`;
+        statusEl.className = 'text-emerald-400';
+      } catch (err) {
+        statusEl.textContent = `即時更新失敗（${err.message}）`;
+        statusEl.className = 'text-red-400';
+      } finally {
+        liveBtn.disabled = false;
+        liveBtn.textContent = '⚡ 即時更新全球報價';
       }
     }
 
@@ -524,6 +564,12 @@
     });
 
     document.getElementById('reload-btn').addEventListener('click', loadData);
+    document.getElementById('live-btn').addEventListener('click', fetchLiveMarkets);
+    document.getElementById('hard-reload-btn').addEventListener('click', () => {
+      const url = new URL(window.location.href);
+      url.searchParams.set('v', Date.now());
+      window.location.replace(url.toString());
+    });
 
     // 啟動載入
     loadData();
