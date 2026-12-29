@@ -46,21 +46,30 @@ def fetch_global_markets():
     return result
 
 def fetch_twse_institutional():
-    """從今天往回找最多 7 天，抓取最近一個交易日的台股大盤三大法人買賣金額 (BFI82U)"""
+    """從今天往回找最多 7 天，確保 BFI82U（大盤）與 T86（個股）兩邊都有資料才採用該日期"""
     for days_back in range(7):
         target_date = (NOW - timedelta(days=days_back)).strftime("%Y%m%d")
-        url = f"https://www.twse.com.tw/rwd/zh/fund/BFI82U?response=json&dayDate={target_date}"
+        url_macro = f"https://www.twse.com.tw/rwd/zh/fund/BFI82U?response=json&dayDate={target_date}"
+        url_t86 = f"https://www.twse.com.tw/rwd/zh/fund/T86?date={target_date}&selectType=ALL&response=json"
         try:
-            res = requests.get(url, timeout=15).json()
-            if res.get("stat") == "OK" and res.get("data"):
-                print(f"[INFO] 成功取得 {target_date} 大盤三大法人資料")
-                return {
-                    "status": "OK",
-                    "date": res.get("date", target_date),
-                    "data": res.get("data", []),
-                }
+            res_macro = requests.get(url_macro, timeout=15).json()
+            if res_macro.get("stat") != "OK" or not res_macro.get("data"):
+                continue
+
+            # 多檢查一層：個股 T86 是否也已經公布了？
+            res_t86 = requests.get(url_t86, timeout=15).json()
+            if res_t86.get("stat") != "OK" or not res_t86.get("data"):
+                print(f"[INFO] {target_date} 大盤已公布，但個股 T86 尚未公布，往回找前一個完整交易日...")
+                continue
+
+            print(f"[INFO] 成功確認 {target_date} 大盤與個股資料皆已完整公布")
+            return {
+                "status": "OK",
+                "date": res_macro.get("date", target_date),
+                "data": res_macro.get("data", []),
+            }
         except Exception as e:
-            print(f"[WARN] TWSE BFI82U ({target_date}) 抓取失敗: {e}")
+            print(f"[WARN] TWSE 完整交易日檢查 ({target_date}) 失敗: {e}")
     return {"status": "non_trading_day_or_not_updated", "data": []}
 
 def fetch_twse_prices(target_date):
