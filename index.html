@@ -704,17 +704,19 @@
           }
         }
 
-        // 載入新聞（若 data.json 尚無新聞則沿用上次快取）
-        if (Array.isArray(data.news) && data.news.length > 0) {
-          currentNews = data.news;
-          saveNewsCache(data.news, data.updated_at || '');
+        // 載入新聞：比對 data.json 與本機快取的時間，只保留較新的那一筆
+        const fileNews = Array.isArray(data.news) ? data.news : [];
+        const fileTime = Date.parse((data.updated_at || '').replace(' CST', '+08:00')) || 0;
+        const cachedNews = loadNewsCache();
+        const cacheTime = cachedNews ? (Date.parse((cachedNews.fetchedAt || '').replace(' CST', '+08:00')) || 0) : 0;
+
+        if (cachedNews && cachedNews.news && cachedNews.news.length > 0 && cacheTime > fileTime) {
+          currentNews = cachedNews.news;
+          document.getElementById('news-updated').textContent = `更新時間：${cachedNews.fetchedAt}（即時更新）`;
+        } else if (fileNews.length > 0) {
+          currentNews = fileNews;
+          saveNewsCache(fileNews, data.updated_at || '');
           document.getElementById('news-updated').textContent = `更新時間：${data.updated_at || '--'}`;
-        } else {
-          const cachedNews = loadNewsCache();
-          if (cachedNews && cachedNews.news) {
-            currentNews = cachedNews.news;
-            document.getElementById('news-updated').textContent = `更新時間：${cachedNews.fetchedAt || '--'}（快取）`;
-          }
         }
 
         renderMacro(data.twse_macro);
