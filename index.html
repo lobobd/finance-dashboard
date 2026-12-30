@@ -152,7 +152,7 @@
               <th class="px-3 py-3 text-right">KD / MACD</th>
               <th class="px-3 py-3 text-right">外資 (張)</th>
               <th class="px-3 py-3 text-right">借券增減 (張)</th>
-              <th class="px-3 py-3 text-right">實質外資 (張)</th>
+              <th class="px-3 py-3 text-right">籌碼訊號</th>
               <th class="px-3 py-3 text-right">投信 (張)</th>
               <th class="px-3 py-3 text-center">玩股網</th>
               <th class="px-3 py-3 text-center">操作</th>
@@ -164,6 +164,58 @@
 
       <!-- 手機版：直式卡片排版 (md 以下顯示) -->
       <div id="stocks-mobile-cards" class="md:hidden space-y-3"></div>
+
+      <!-- 籌碼訊號實戰解讀對照表（可收合） -->
+      <details class="mt-4 bg-gray-900/50 border border-gray-800 rounded-lg">
+        <summary class="px-3.5 py-2.5 text-xs sm:text-sm font-medium text-gray-300 hover:text-white cursor-pointer select-none flex flex-wrap items-center justify-between gap-2">
+          <span>📖 籌碼訊號「實戰解讀」對照表（點擊展開 / 收合）</span>
+          <span class="text-[11px] text-gray-500">電腦版可直接將滑鼠移至訊號標籤查看</span>
+        </summary>
+        <div class="px-3.5 pb-3.5 pt-1 overflow-x-auto border-t border-gray-800/80">
+          <table class="w-full text-xs text-left">
+            <thead class="text-gray-400 border-b border-gray-800">
+              <tr>
+                <th class="py-2 pr-3 whitespace-nowrap">外資動向</th>
+                <th class="py-2 pr-3 whitespace-nowrap">借券增減</th>
+                <th class="py-2 pr-3 whitespace-nowrap">顯示訊號</th>
+                <th class="py-2">實戰解讀</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-800/60 text-gray-300">
+              <tr>
+                <td class="py-2 pr-3 whitespace-nowrap">買超 (&gt;0)</td>
+                <td class="py-2 pr-3 whitespace-nowrap">還券 (&lt;0)</td>
+                <td class="py-2 pr-3 whitespace-nowrap text-red-400 font-medium">🔥 強多 (回補)</td>
+                <td class="py-2">現股買進＋空單回補，多方力道最強</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-3 whitespace-nowrap">賣超 (&lt;0)</td>
+                <td class="py-2 pr-3 whitespace-nowrap">加空 (&gt;0)</td>
+                <td class="py-2 pr-3 whitespace-nowrap text-emerald-400 font-medium">❄️ 強空 (雙壓)</td>
+                <td class="py-2">現股倒貨＋借券加空，空方力道最強</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-3 whitespace-nowrap">買超 (&gt;0)</td>
+                <td class="py-2 pr-3 whitespace-nowrap">加空 (&gt;0)</td>
+                <td class="py-2 pr-3 whitespace-nowrap text-amber-300 font-medium">⚠️ 鎖單 / 避險</td>
+                <td class="py-2">邊買邊空，可能是套利或假外資鎖單，留意追高風險</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-3 whitespace-nowrap">賣超 (&lt;0)</td>
+                <td class="py-2 pr-3 whitespace-nowrap">還券 (&lt;0)</td>
+                <td class="py-2 pr-3 whitespace-nowrap text-blue-300 font-medium">🔄 賣壓鈍化</td>
+                <td class="py-2">帳面賣超但空單正在回補，殺盤力道減弱</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-3 whitespace-nowrap">買 / 賣</td>
+                <td class="py-2 pr-3 whitespace-nowrap">無變動 (0)</td>
+                <td class="py-2 pr-3 whitespace-nowrap text-gray-200 font-medium">外資偏多 / 偏空</td>
+                <td class="py-2">單純依外資現股方向判讀</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
     </section>
 
     <!-- 4. 全球資產、美債殖利率、商品與期指 -->
@@ -345,6 +397,55 @@
       return 'bg-gray-800 text-gray-300';
     }
 
+    function getChipSignal(info, align = 'right') {
+      const f = info.foreign_lots ?? 0;
+      const s = info.sbl_net_chg ?? 0;
+      const t = info.trust_lots ?? 0;
+
+      let label = '中性觀望';
+      let tip = '外資與借券皆無明顯變動';
+      let cls = 'bg-gray-800 text-gray-300 border-gray-700';
+
+      if (f > 0 && s < 0) {
+        label = '🔥 強多 (回補)';
+        tip = '現股買進＋空單回補，多方力道最強';
+        cls = 'bg-red-500/15 text-red-400 border-red-500/30';
+      } else if (f < 0 && s > 0) {
+        label = '❄️ 強空 (雙壓)';
+        tip = '現股倒貨＋借券加空，空方力道最強';
+        cls = 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30';
+      } else if (f > 0 && s > 0) {
+        label = '⚠️ 鎖單 / 避險';
+        tip = '邊買邊空，可能是套利或假外資鎖單，留意追高風險';
+        cls = 'bg-amber-500/15 text-amber-300 border-amber-500/30';
+      } else if (f < 0 && s < 0) {
+        label = '🔄 賣壓鈍化';
+        tip = '帳面賣超但空單正在回補，殺盤力道減弱';
+        cls = 'bg-blue-500/15 text-blue-300 border-blue-500/30';
+      } else if (f > 0) {
+        label = '外資偏多';
+        tip = '借券無變動，單純依外資現股買超判讀';
+        cls = 'bg-red-500/10 text-red-300 border-red-500/20';
+      } else if (f < 0) {
+        label = '外資偏空';
+        tip = '借券無變動，單純依外資現股賣超判讀';
+        cls = 'bg-emerald-500/10 text-emerald-300 border-emerald-500/20';
+      }
+
+      let syncTag = '';
+      if (f > 0 && t > 0) {
+        syncTag = `<span title="外資與投信同步買超，籌碼共識高" class="text-[10px] px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 cursor-help">土洋合買</span>`;
+      } else if (f < 0 && t < 0) {
+        syncTag = `<span title="外資與投信同步賣超，留意波段賣壓" class="text-[10px] px-1.5 py-0.5 rounded bg-teal-500/20 text-teal-300 cursor-help">土洋合賣</span>`;
+      }
+
+      const justifyCls = align === 'left' ? 'justify-start' : 'justify-end';
+      return `<div class="inline-flex flex-wrap items-center ${justifyCls} gap-1">
+        <span title="${tip}" class="text-xs px-2 py-0.5 rounded border ${cls} whitespace-nowrap cursor-help">${label}</span>
+        ${syncTag}
+      </div>`;
+    }
+
     function renderForex(markets) {
       const container = document.getElementById('forex-grid');
       const keys = ['USD/TWD', 'JPY/TWD'];
@@ -492,10 +593,9 @@
         }
 
         const sblChg = info.sbl_net_chg ?? 0;
-        const realF = info.real_foreign ?? info.foreign_lots;
         const sblNote = sblChg < 0 ? ' (還券)' : (sblChg > 0 ? ' (加空)' : '');
-        const realFBadge = makeStreakBadge(info.real_foreign_streak ?? 0);
         const trustBadge = makeStreakBadge(info.trust_streak ?? 0);
+        const signalHtml = getChipSignal(info, 'right');
 
         const closeHtml = (info.close !== undefined && info.close !== null)
           ? `<div class="font-semibold text-white">${info.close}</div><div class="text-[11px] ${getColorClass(info.change_pct)}">${formatPct(info.change_pct)}</div>`
@@ -514,7 +614,7 @@
             <td class="px-3 py-3 text-right leading-tight">${techHtml}</td>
             <td class="px-3 py-3 text-right font-mono font-semibold ${getColorClass(info.foreign_lots)}">${fmtLot(info.foreign_lots)}</td>
             <td class="px-3 py-3 text-right font-mono ${sblChg < 0 ? 'text-amber-400' : 'text-gray-300'}">${fmtLot(sblChg)}${sblNote}</td>
-            <td class="px-3 py-3 text-right font-mono font-bold ${getColorClass(realF)}">${fmtLot(realF)}${realFBadge}</td>
+            <td class="px-3 py-3 text-right">${signalHtml}</td>
             <td class="px-3 py-3 text-right font-mono ${getColorClass(info.trust_lots)}">${fmtLot(info.trust_lots)}${trustBadge}</td>
             <td class="px-3 py-3 text-center">
               <div class="flex items-center justify-center gap-2 whitespace-nowrap">
@@ -550,10 +650,9 @@
         }
 
         const sblChg = info.sbl_net_chg ?? 0;
-        const realF = info.real_foreign ?? info.foreign_lots;
         const sblNote = sblChg < 0 ? ' (還券)' : (sblChg > 0 ? ' (加空)' : '');
-        const realFBadge = makeStreakBadge(info.real_foreign_streak ?? 0);
         const trustBadge = makeStreakBadge(info.trust_streak ?? 0);
+        const signalHtml = getChipSignal(info, 'left');
 
         const pricePart = (info.close !== undefined && info.close !== null)
           ? `<div class="text-right font-mono">
@@ -579,15 +678,15 @@
             <!-- 第二排：籌碼 2x2 格子 -->
             <div class="grid grid-cols-2 gap-2 text-xs">
               <div class="bg-gray-950/50 rounded-lg p-2">
-                <div class="text-gray-400 text-[11px]">實質外資 (張)</div>
-                <div class="font-mono font-bold mt-0.5 ${getColorClass(realF)}">${fmtLot(realF)}${realFBadge}</div>
+                <div class="text-gray-400 text-[11px] mb-1">籌碼訊號</div>
+                <div>${signalHtml}</div>
               </div>
               <div class="bg-gray-950/50 rounded-lg p-2">
                 <div class="text-gray-400 text-[11px]">投信 (張)</div>
                 <div class="font-mono font-semibold mt-0.5 ${getColorClass(info.trust_lots)}">${fmtLot(info.trust_lots)}${trustBadge}</div>
               </div>
               <div class="bg-gray-950/50 rounded-lg p-2">
-                <div class="text-gray-400 text-[11px]">表列外資 (張)</div>
+                <div class="text-gray-400 text-[11px]">外資 (張)</div>
                 <div class="font-mono mt-0.5 ${getColorClass(info.foreign_lots)}">${fmtLot(info.foreign_lots)}</div>
               </div>
               <div class="bg-gray-950/50 rounded-lg p-2">
