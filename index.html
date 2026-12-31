@@ -149,7 +149,7 @@
               <th class="px-3 py-3">代號</th>
               <th class="px-3 py-3">名稱</th>
               <th class="px-3 py-3 text-right">收盤 / 漲跌</th>
-              <th class="px-3 py-3 text-right">KD / MACD</th>
+              <th class="px-3 py-3 text-right">技術指標 / 買訊</th>
               <th class="px-3 py-3 text-right">投信 (張)</th>
               <th class="px-3 py-3 text-right">外資 (張)</th>
               <th class="px-3 py-3 text-right">借券增減 (張)</th>
@@ -446,6 +446,43 @@
       </div>`;
     }
 
+    function renderTechHtml(tech, isMobile = false) {
+      if (!tech) return `<span class="text-gray-500 text-xs">--</span>`;
+
+      const rsiVal = tech.rsi !== undefined ? tech.rsi : null;
+      const rsiText = rsiVal !== null
+        ? `<span class="${rsiVal <= 35 ? 'text-cyan-300 font-semibold' : 'text-gray-300'}">RSI:${rsiVal}</span>`
+        : '';
+
+      const biasVal = tech.bias20 !== undefined ? tech.bias20 : null;
+      const biasText = biasVal !== null
+        ? `<span class="${biasVal >= 0 ? 'up-text' : 'down-text'}">20MA:${biasVal >= 0 ? '+' : ''}${biasVal}%</span>`
+        : '';
+
+      const tags = Array.isArray(tech.tags) ? tech.tags : [];
+      const tagHtml = tags.length > 0
+        ? `<div class="flex flex-wrap ${isMobile ? 'justify-start' : 'justify-end'} gap-1 mt-1">
+            ${tags.map(t => {
+              let cls = 'bg-blue-500/15 text-blue-300 border-blue-500/30';
+              if (t.includes('底部買訊')) cls = 'bg-rose-500/25 text-rose-300 border-rose-500/50 font-semibold';
+              else if (t.includes('背離')) cls = 'bg-amber-500/20 text-amber-300 border-amber-500/40';
+              else if (t.includes('出量')) cls = 'bg-purple-500/20 text-purple-300 border-purple-500/40';
+              else if (t.includes('5MA')) cls = 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30';
+              return `<span class="text-[10px] px-1.5 py-0.5 rounded border ${cls} whitespace-nowrap">${t}</span>`;
+            }).join('')}
+          </div>`
+        : '';
+
+      return `
+        <div class="text-xs font-mono text-gray-200">K:${tech.k} D:${tech.d}${rsiText ? ' ｜ ' + rsiText : ''}</div>
+        <div class="text-[11px] font-mono">
+          <span class="${tech.osc >= 0 ? 'up-text' : 'down-text'}">OSC:${tech.osc >= 0 ? '+' : ''}${tech.osc}</span>
+          ${biasText ? ' ｜ ' + biasText : ''}
+        </div>
+        ${tagHtml}
+      `;
+    }
+
     function renderForex(markets) {
       const container = document.getElementById('forex-grid');
       const keys = ['USD/TWD', 'JPY/TWD'];
@@ -602,10 +639,7 @@
           ? `<div class="font-semibold text-white">${info.close}</div><div class="text-[11px] ${getColorClass(info.change_pct)}">${formatPct(info.change_pct)}</div>`
           : `<span class="text-gray-500">--</span>`;
 
-        const techHtml = info.tech
-          ? `<div class="text-xs font-mono text-gray-200">K:${info.tech.k} D:${info.tech.d}</div>
-             <div class="text-[11px] font-mono ${info.tech.osc >= 0 ? 'up-text' : 'down-text'}">OSC:${info.tech.osc >= 0 ? '+' : ''}${info.tech.osc}</div>`
-          : `<span class="text-gray-500 text-xs">--</span>`;
+        const techHtml = renderTechHtml(info.tech, false);
 
         return `
           <tr class="hover:bg-gray-800/40 transition">
@@ -663,9 +697,7 @@
              </div>`
           : `<div class="text-xs text-gray-500">--</div>`;
 
-        const techPart = info.tech
-          ? `<div class="text-xs font-mono text-gray-300">K:${info.tech.k} / D:${info.tech.d} ｜ <span class="${info.tech.osc >= 0 ? 'up-text' : 'down-text'}">OSC:${info.tech.osc >= 0 ? '+' : ''}${info.tech.osc}</span></div>`
-          : `<div class="text-xs text-gray-500">KD / MACD：--</div>`;
+        const techPart = `<div class="space-y-0.5">${renderTechHtml(info.tech, true)}</div>`;
 
         return `
           <div class="bg-gray-900/70 border border-gray-800 rounded-xl p-3.5 space-y-2.5">
@@ -697,7 +729,7 @@
               </div>
             </div>
             <!-- 第三排：技術指標 + 連結與移除 -->
-            <div class="flex items-center justify-between pt-1">
+            <div class="flex items-end justify-between gap-2 pt-1">
               ${techPart}
               <div class="flex items-center gap-3 shrink-0">
                 <a href="${wantgooUrl}" target="_blank" class="text-xs text-blue-400 hover:underline">資券 ↗</a>
