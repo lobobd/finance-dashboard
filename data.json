@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01 09:42:54 CST",
+  "updated_at": "2027-01-01 15:59:50 CST",
   "twse_date": "20261231",
   "markets": {
     "USD/TWD": {
@@ -38,8 +38,8 @@
       "date": "2026-12-31"
     },
     "BTC": {
-      "price": 49083.73,
-      "change_pct": -1.71,
+      "price": 49361.73,
+      "change_pct": 0.08,
       "date": "2027-01-01"
     },
     "NIKKEI": {
@@ -53,13 +53,13 @@
       "date": "2026-12-30"
     },
     "TSM": {
-      "price": NaN,
-      "change_pct": NaN,
+      "price": 339.09,
+      "change_pct": -0.67,
       "date": "2026-12-31"
     },
     "NVDA": {
-      "price": NaN,
-      "change_pct": NaN,
+      "price": 134.85,
+      "change_pct": -1.33,
       "date": "2026-12-31"
     },
     "SOX": {
@@ -17788,171 +17788,129 @@
   "news": [
     {
       "category": "tech",
-      "title": "AI模型變笨了？用戶實測得分滑落三成 揭系統路由與提示詞改動內幕 - Yahoo股市",
-      "source": "Yahoo股市",
-      "pub_date": "Fri, 01 Jan 2027 01:40:14 GMT",
-      "link": "https://news.google.com/rss/articles/CBMisANBVV95cUxQeHY3bG5qX3V2ZlJOMVR2Tk9VNktjNzR5NFE4VFNNMndsM2pmSDBBZ3h2UEFNTnBOeDNma3poQnlSZEdyNnNUejJhVGx4V0h6Yk5zNzlnNkg0QW5tYVNvZmhXTlRqelY2NXNLRFpwblgwNkNZTURTQlAtNTRkTWplSEpBX2xYRTlfMloxRzBzN2NONlI4R0lpdlRGeDNCSXVUZklTUVNUR28xaWdzYnNLbU1udEdMRGVaT1lNemI5Z2tKQjZLM3hnXzlJalhYRWZOWkx2V2Q0STBGTlMzRm05d2pWUU0xTjVRRG5vc0JCd1Z1bFEtMzJsTEs4aW4zWkxyZUN3cTNYaE0xMHNJR2RsYV9fc24tSVZxcm9qQ1JIVHFJUUFFb21HSE9GSWdmcGZzNDdDNjV0aW1hZ1Z3YjVPMHc3Qlhtam9kNnd4YXMybWlGZENod2Q2MWlfSmVHNm9vVW0xaTNYX05yZkhFNmc5RE1scDVOazFnNDBHMExpSzRwV0dIbUJzWF9sdjIybHR1U05CTGJ3UWVPX19Gd0ZvX2FCVWRTNUZQQk0ySDdsQ2I?oc=5"
-    },
-    {
-      "category": "finance",
-      "title": "郭哲榮又放話了！預告台股2027年衝6萬點「我是為未來存在的男人」 點名這檔：看到2000元 - FTNN 新聞網",
-      "source": "FTNN 新聞網",
-      "pub_date": "Fri, 01 Jan 2027 01:40:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5KN3pMQ2NVeDZsaE56ZG5RcTZYb1RpWlZpZ2dFbE1OWFQzTlpFWThraTJOa3RlNDE0NERSQXlDRm50TDFBd3otZkowTQ?oc=5"
-    },
-    {
-      "category": "finance",
-      "title": "台股ETF配息、換股與稅務政策變動，影響逾百萬名受益人權益-財經焦點情報站 - CMoney投資網誌",
-      "source": "CMoney投資網誌",
-      "pub_date": "Fri, 01 Jan 2027 01:37:07 GMT",
-      "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPeHM2aGczZzl4U0tnek9Fc2ZuN19XWUEwWnlsSFFTS0E2MC1mMjZKYVItTllzSWNDSE1oQ18ydloxbXRKczhBNGtSaGtlUG8yNVRJcnhLVGp4c0pENERuX3lXVFFOVlZUTG9EMmszbkFGeS1hZDNSNkEyblNOTTNWZ1V3?oc=5"
+      "title": "CES 消費電子展即將登場 AI 穿戴裝置面臨安全與隱私考驗 - 商傳媒 - SUN MEDIA",
+      "source": "商傳媒 - SUN MEDIA",
+      "pub_date": "Fri, 01 Jan 2027 07:51:54 GMT",
+      "link": "https://news.google.com/rss/articles/CBMi_gJBVV95cUxPUGN4dGlQdndmbVFrcGpCWWFNeXdjcFpqeXlCcW1TaUp1LUVSdWdtSTBIVGRvcFVmVTVCcFFfajNzakhyT19aS05jV1hYc3daYXgwQWtLZWpibkhwWXVOTXIyeDBHYV9ObWpiREVvY080TFJNNnJCT2Rrak1RT2xuVUZfdzdfSGttX3JJRnh6cmdtdGl5WlJxQUVBZFVGdEdoMVk3X2ZKLVVxbjFnUzhhb1ZOb1hUdVl3VWJhTDRXVS1Za21RUjdLM2lCQW5Yc0ZzM1JpODBjVHN0VWhfVXJYSm5nSHptRnBlZEpLcEh2WDFOaHRhcmlTcnlhUS01T3FPemxXYUthNEU0MFdlWkhnaGVsdi0zZWcwNGJIMF9oYTFZRnJZLXlmdHRJeTV2SUhDTU9MM3Uyc0lKRDIyYzBQNVRXdnNjbnZMdTVNWkJUc2VuVm9Cd0ItRkt0ekUzVFlEZ2w1YUctU0F6R0NWODVZNFJGTXhEU19PSk9ubzNB?oc=5"
     },
     {
       "category": "tech",
-      "title": "AI 影像愈來愈強為何還是有「假感」？關鍵在缺乏物理經驗 - TechNews 科技新報",
+      "title": "通用型 AI 沒學過開車，Gemini 仍駕駛特斯拉跑完停車場路線 - TechNews 科技新報",
       "source": "TechNews 科技新報",
-      "pub_date": "Fri, 01 Jan 2027 01:34:39 GMT",
-      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBsamg1R0Z1QlQ5ZDBPYjBUcmpMV2dOWlFKbVFWZFF0WmI4U0lHbE1leEZmTE9iS2V2ZWhJVkExWUtaQURieTRINUJRZnVfSmFlWlhEeTd4RjBEUXU0NmlXWXU0RVV4UQ?oc=5"
-    },
-    {
-      "category": "finance",
-      "title": "台股2027開盤恐「天崩開局」？台指夜盤重挫、美股封關收黑 他憂恐失守「這大關」 | 李瑋萱 | 新聞 - 風傳媒",
-      "source": "風傳媒",
-      "pub_date": "Fri, 01 Jan 2027 01:34:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9MUndGQm1kem4wOUEtOU5uWDJyNVNtRk5jUXJoamV2c3RKX0FtNkZlWDVOTk5mamNraTJ1MV9NX2ZaVGRtNkg5UHNlSllSQQ?oc=5"
-    },
-    {
-      "category": "finance",
-      "title": "股民注意！28檔注意股名單一次看 - 自由財經",
-      "source": "自由財經",
-      "pub_date": "Fri, 01 Jan 2027 01:34:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5ubjdlLTdoSzNtLUJwVGoyeXBEcXluTnBCVjFWXzl1aXRoVzFCTFBqYW1IM29oeXVYX2t4RWpTU2k0YkR6cUZZOGJSOXN0RVNDeGhSODhQN0RubjNkeDVN?oc=5"
+      "pub_date": "Fri, 01 Jan 2027 07:49:30 GMT",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPd1M4UUMxTnc5RV93UEtMaEo1NGhqc244R21BMjNERnM3SnVjaFEtRk14Y1BBVGZ2WS1rNXhOdENhYnowVExvMURzNmpEZWM0aHR2dmNwVDMtbzhRdkN1dnhwZWFMd281Q1BkMjd6SkFZY2JSOXdIdHZ3YTVQaVBQaVowdGFyQUFWbFZnSA?oc=5"
     },
     {
       "category": "tech",
-      "title": "稱川普對台灣半導體產業描述非事實 賴總統：台灣和中國不可混為一談 - UDN",
-      "source": "UDN",
-      "pub_date": "Fri, 01 Jan 2027 01:28:25 GMT",
-      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFB4VF93bkc0S3FFLUl0VzgxUVNZWHpJdk4xcjhtQ2s3a0xRV3g3WG1NWUQ2WE96cTBqQS0yVTBodDZFb0tCeVVpalpnUkpXeHMy0gFWQVVfeXFMUE55c3pKWEJIT0VRRlRya1BoZlRhVzlyX2xudUFCbUREZmt4T1B4dHZDVWZxak5Kd0RJQUVab0Mwc0I3TTk2QldwVXo4aWNDdWp2SUY2cHc?oc=5"
+      "title": "《半導體》日月光導入AI嗅覺 強化污染管理 - 富聯網",
+      "source": "富聯網",
+      "pub_date": "Fri, 01 Jan 2027 07:48:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNem02V1VMTVo4Y1JLTU02Q0NyOE1ldG5EYnZLYUoyRHNOZkxqbmZxUnllYWRDbUVrNVhCSU84TGZUSjZOV0d2d2VLMjVvX0FyR0xfTjNXR1dEQUktazcwMnN4ejVwNUZhUDlfSkpPTGt0MjE2aUFTOHhNMUJGQzJKYk9xWEo0V3VP?oc=5"
     },
     {
       "category": "tech",
-      "title": "回應川普 賴清德：台灣就是台灣「中國不可能讓台積電赴美投資」 - Yahoo新聞",
-      "source": "Yahoo新聞",
-      "pub_date": "Fri, 01 Jan 2027 01:24:48 GMT",
-      "link": "https://news.google.com/rss/articles/CBMijwNBVV95cUxQRlpRTk0xLURBazBxQk5kSUloc1Y0WldxeS10TzRzYlZGMHJiamJTd0xvY2lCYVQ5aHlHQ0tPVC1CaHlDS1dkOGE2V0hPWXViNlZJWU5ZdkJHRVlhbkNGWVBNRnRCbFpaU1hPNWNqRDZiYW9ucWlqZ2U5bVNPUjdodGlBc2hZN21JTW5YbjllYmZVS3YwWjVWa25aWllmU2FDeWxVN2RYcXJFcHlULVdRbVdMYW5jNTNocTFmOENnSUZMNWhfd3M3aWstZElsd0Z0Z3JiRjlYdzlLSHItYk42M25KMnRTcTdLRjAzbnJ5SEZucGdteE8yVnR0YXRLVkl6NVZBZ2VvWWZVWlV5d0dlamRUcnlobzE0dlU1d2lzajUzUnhySnJ5TEpfNE5uYkVmbl9ybk4zYTNjc3FlMG5KVm9tay1tRTZ3MUdUSmNiUGZ3NDF4MWR1LTkwQmlhSWxJLTNFenJiekQtbzMxTGtMY3hUZldoNEJIM3B1NS1tRXgybEozM2xyb2RLek5JaUU?oc=5"
+      "title": "美超微 AI 晶片走私案，股東訴訟指 NVIDIA 員工涉嫌收賄、梁見後可能知情 - INSIDE",
+      "source": "INSIDE",
+      "pub_date": "Fri, 01 Jan 2027 07:44:01 GMT",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOU1dKczZtRnBYMkl1RzBvaUhEOFM0M3VUN3lHV1k4SmIwYmZ6eGNEaU44aW50c1g1aXNFVDBwdW5ENU1kTW5xcXVNb3hLTWhrdTlROE9VNEU3b1phcHFvN0M5R0hlVms1R3Bmc2pJVkZrYmdNeEFmV2lldFE1STFLYlk3ZEJxQkNDWDRFbjI0M3RhUQ?oc=5"
     },
     {
       "category": "finance",
-      "title": "美股連跌三天且殖利率衝上5%，資金先轉向資安股？-林彥廷看盤室 - CMoney投資網誌",
-      "source": "CMoney投資網誌",
-      "pub_date": "Fri, 01 Jan 2027 01:22:31 GMT",
-      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPTUgxbEY5bEQzX3ZPYzNfMkhQN1VmNy1QRGVaWjdBajRGY3F6OWZ5ZkRqVjVqWkZLOHpPc2JqcFhoQ291M0pLQ19VemxNbnBvdnU4bXRTcFY4Wk9NOUlWajBHVW5nVmUxM1NsUUtvaVFJdWlkR2g0Q1VEa2NKOXc5dzRKRQ?oc=5"
+      "title": "多家投顧看好台股2027年挑戰5萬至5萬7千點的最新分析與投資風險建議：封關收38835點全年漲34% - 品傳媒",
+      "source": "品傳媒",
+      "pub_date": "Fri, 01 Jan 2027 07:40:10 GMT",
+      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5yOS1nRGt0QWJGOUNmc1YwR2h5UlBFaHprVEJ0aW5wVm51RWxTVzZzdkVvNklkZXVYSkVlQksxOTBxZHd6SjQtclFGdmlHY00?oc=5"
+    },
+    {
+      "category": "finance",
+      "title": "【2026年台股先狂後震「賺到錢了嗎？」 投資人曝苦笑：白忙一場】\n小丑就是我自己～～～～  （#豬頭皮） - Facebook",
+      "source": "Facebook",
+      "pub_date": "Fri, 01 Jan 2027 07:36:01 GMT",
+      "link": "https://news.google.com/rss/articles/CBMi8gNBVV95cUxNQjZEdEw1S2FSYnd4RUJYWTFUTzlJN29VaDlfY0MzMndaY3dPc2pPQWp3OFk4ankxUkFfMGdiVkZfeWI2aXhZY3NwZzZXeHBnZGc4X0YtcFNjMklzOVUtdXdrNkg2WlJGVHItYm9nVnFES0lnVnNKT1BiY3IzYmxVS0haUFpablBBd0lGdk1NMGV1ZHh3Sy1sRjRmMWEtMzhBaWdpQTBKWWdUQ3JuR0xKbWlpd0xLdlMwVmt2cDZvOF9MSkVyWEVpNWpvbTF4UEN5MXkzMzRZaVFtSzRuVEFOQ1pMQTRmaXhzaWJKXzNEZWlEclhNVFljSW5Sd2k2ZExuT1NMWmY0TVJTRzZWUkdsU1NwRTc5cFA5Tm1YSUs4Wm9xWUlfeWZKYl9wanJ0TXA2aktiMGdmR2JVdWoySW4xOHdNakhDdHJzOG9sUzctQlRGMG50ZUVrRzJVQi1sSHBSdzc3dlRXZWZQelNqNEdYdWJzaHFBcVJxQjE1WVFlaTgxOWUyQzlQWHM2WU9VaG1tZDR4NXFkZ29LQnpfMGVXVjZObXNETnk0QkFaa04wdkpERTJqN1l5RGx0dk00cWFDTWVNcmpDVENFX2VyVlIxWnczeXBxUnhETG5DTXdvVnRqZGhxNXBaM3ZZbnJxdk4xNHc?oc=5"
+    },
+    {
+      "category": "finance",
+      "title": "台股2027天崩開局？台指期夜盤跳水千點 一票嘆：今年只求穩 - TVBS新聞",
+      "source": "TVBS新聞",
+      "pub_date": "Fri, 01 Jan 2027 07:36:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5fZUFSVzdqSk5TckFNci1zYXEtMTdudFUtTDYwYXpJU25qMnZBRWRkUUgtWHJqYi1TUUg1Y3BZak1iNUxmdl9CQjJIdEU3cW8?oc=5"
     },
     {
       "category": "tech",
-      "title": "【即時新聞】輝達(NVDA)今年重挫28%墊底！這3檔AI與資安股狂飆逾120%，還能追嗎？ - CMoney投資網誌",
-      "source": "CMoney投資網誌",
-      "pub_date": "Fri, 01 Jan 2027 01:22:30 GMT",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQYk1GSTJtdjBaOTZtMnJzTE5uUHhfc2QxTFZSZTlPajRHWHJ0UVZXaklkcEdXelljZGM3d0ZEbGJuVFQ1UU50dHBpRDAza19uUTlMbFNyd0VYQ2ZqbDk1OU8zZEZpa3ZDdkJ5VjNON21Cc05yLU51UjU5QkJMVE1rS01BRWZUVlVzVF80MU8tdmg?oc=5"
-    },
-    {
-      "category": "finance",
-      "title": "2027年用穩定幣買台股ETF夯？RWA引爆熱蒐！專家曝：留意換匯與贖回眉角多 - 鉅亨網",
-      "source": "鉅亨網",
-      "pub_date": "Fri, 01 Jan 2027 01:20:05 GMT",
-      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9zZUNlYVZ2UTBNc3F5QlMtTjVHMFgwMmRaZC1ma1dPWFRWRVVjdnpFR2ozb0MzSlNHblo2dVFxX01wb3B6UlY3bDF3R19DWlk?oc=5"
-    },
-    {
-      "category": "tech",
-      "title": "【即時新聞】AI威脅加密技術！NSA急籲升級引爆網安需求，CrowdStrike(CRWD)等概念股今年翻倍 - CMoney投資網誌",
-      "source": "CMoney投資網誌",
-      "pub_date": "Fri, 01 Jan 2027 01:19:40 GMT",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNUXJoaUZFamE1d1FhckVkT21rcUNJN3JZOFBPSzVPU3pBXzB3QlhvLVo3b2JzZmVHaU9rWDlqcHd1NmttV3JBUXcyUEUyb0RWUlV4Z09Ua1NpOGxaUTJZVTBDNnhXRnk4MjFYQTdyUVRTN0I5bGhKTUZvSkV2Q3p0dDV3LUNkMHBMVlRWcFJTNUs?oc=5"
-    },
-    {
-      "category": "finance",
-      "title": "Xbox發表農曆新年特別版手把 售價80美元預計1月26日上市 - Yahoo股市",
+      "title": "企業導入主權AI陷實戰落差 逾六成未實測退出與斷網機制 - Yahoo股市",
       "source": "Yahoo股市",
-      "pub_date": "Fri, 01 Jan 2027 01:18:45 GMT",
-      "link": "https://news.google.com/rss/articles/CBMi5AJBVV95cUxOYUh0dTFCNnB0dF84eVJ5ZjRUNWc0VmxZclZVV1dlVE5wOFRWMnNHVFBLTVJvT0NvZDVBTDY4SENDRUV2aVA1VUQ2cWxBdlctN3lraml5d1lCZjlhTGR0TDVxTVJsTEFGaUdGYS1iMkxNYndhc3BONE1ab3VCZWZSNm9XY0xMZllsODRsMFE3RGhHTmNxR0h5RmwxbVVCNFc2NkZWTlFPcFhwN01LZnVWN241QzlzOWlvVjVWd0FYYkhmR1hHeTdQYXFzdjA2UE9MOE8wM21XWW5XSmdmZGFKX1J0ZzhxUEs2TlRXSHQxRTVIMEpSVW14TUxJdDZOT2QwWWtxcUpfT2JCRDZ3Mm15UnJkYmI0cFN4aDFWQ21UTktjaW96aDF0SEUzSHMwdjl0NDhkWjQzWjZIQk04VE95N0drN2xLTDNINFg2ajdENXNPNWRzVWtlVXhlQWdLMVp1NlVPeQ?oc=5"
+      "pub_date": "Fri, 01 Jan 2027 07:35:36 GMT",
+      "link": "https://news.google.com/rss/articles/CBMi_wJBVV95cUxNUjZjdWtOVC1tbmFNNFhvVHlaM3M5V2MtbzlVSElWYURRZjlpZzZQNjRWN0s2UGRjdjZ1eGJnWFR1R1hOaTUtajRlVEdYU3B0Y21La0FvOGpfQm5GNTNYVkZVMy1wWHRVRVI1bHB0bkdkNk9sRXNpZnA4Mkc1SW5XOERpbEl2a3NXRmVkZ09WMUtlWjkwSnhrVENuRmdpekJoUDREaDQ3b1BGOXZiN2gzTXRMa2NjMnJBSWZEcVljeG9QTkVCM0s0dkF3RHdvOExtblVXOEh2Sjc2bmtXU1pYXzdXRDRKMkJpUXgxWjZsejRXbjNJc0o0SjJvNTZmVVAtdW9xVUdzdzk5Z3czVzJuTFNLQkNhNThCak1QM2E2YjNOQ0E0MzFqbUtrOTNneXExaFEtbjFZLWhsTGc4a3F4YzVwTnZ3emFHeVJKRkg3bUtFOG5kWHhGcHRNeGxNOEdNOHRkZElZWnM3T3BlcWgyUW90TVg4TVRPckoyVWctbw?oc=5"
     },
     {
       "category": "tech",
-      "title": "年末想讀點好書？比爾蓋茲推這 5 本書，帶你從身體保養一路讀到平凡人的故事 - 未來商務",
-      "source": "未來商務",
-      "pub_date": "Fri, 01 Jan 2027 01:00:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9pRnlWOWVreC1zdVd3Z1JLYkVTdzBEOUtySklwbXJfbGs0OTZkaWdUWFAyX01xODhEc1p2d1hyRTVpN1h2c0tXQTRCVERZeFRUa0gtUA?oc=5"
+      "title": "金融時報：2027不致爆AI失業潮估值修正方為隱憂| 國際 - 中央社 CNA",
+      "source": "中央社 CNA",
+      "pub_date": "Fri, 01 Jan 2027 07:34:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE40dDBNZ0RQdlBfT1dxRThJdVY1aGxadEdvUlgwOGhZcjdBRDJza2NpcldkNjlhM0FVWTdaTzRySlU5RndlS3hYY0txZW1DTEh1bHAwSUV2QUc4aDVVOTlz?oc=5"
+    },
+    {
+      "category": "finance",
+      "title": "台股去年狂飆34%！阮慕驊點出「股民沒賺錢」3大教訓 2027年5件事必做 - Yahoo股市",
+      "source": "Yahoo股市",
+      "pub_date": "Fri, 01 Jan 2027 07:12:33 GMT",
+      "link": "https://news.google.com/rss/articles/CBMiiwNBVV95cUxNaWN5cjNXUk9XcFB2UHVoUnFXSENoYzdIaGhxaTlycjE4Z3FsWEY0Z3l3UW1CWXA1Z21lYkFKVWtrX2RRUFVLaTVnZEdnMHM4MURiNXBYTnJQOTd6dzhCSVc5TmJ2NGJhVzIzbU4wNS01V3I1TmpzWjB5dmhIQXpXMXZWU3NMczc2N0thNDhLdmlKTXFoc20yb0xaZ3N4QklqWDI3YUR1MXFPOEZ5VkNDRFBsTEtfcjhnM1NKRkx4dER1dHl6WXRYcEVvN0RjTnZSLVh4SjlGVW5ISm5YcVZhQy1tTWxxY2loYWRMTExvZl9MXzNvdE1BVC1aWWZydmw2SUZETzdTQUNza0RIWXRaRmZRSWtWVkhUV1F1Q3otX09NZ1VVak5ZMVNJNGFONXlPalRyM1RaSHZSbUtqVUw3WXR6c3B2X1A0ZndUdjROaHNQRjFQY3ZxdDktZDl6aWZObEZMZl9sYXpCTGxBbXByVVNZN3VoR1NLRWhhSFlpa0pwTnptbEd6Mmt5MA?oc=5"
+    },
+    {
+      "category": "finance",
+      "title": "2330 台積電 - 2026 美股投資績效大洗牌！資安股逆轉勝變第一年度最強黑馬- 股市爆料同學會 - CMoney",
+      "source": "CMoney",
+      "pub_date": "Fri, 01 Jan 2027 07:11:10 GMT",
+      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5VUkVNTFYwZ3drelA1QVY1cnhtU1lSS3RMNXZaQkl3SXNVb3lpUlk5UlZiUHM4NGVYVlFTRWd6MDlWS2poVWZIMXUzcjZfTzQzcV9KbjhuRHo?oc=5"
+    },
+    {
+      "category": "finance",
+      "title": "2026年台股封關漲幅高達34.08%，市場震盪與題材輪動劇烈-財經焦點情報站 - CMoney投資網誌",
+      "source": "CMoney投資網誌",
+      "pub_date": "Fri, 01 Jan 2027 07:07:28 GMT",
+      "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNT2xDU3RObXRKaXpPck1QZ2R6T3lubmt1bG9XdV83eGtGRzUxelZLWGdCS0J3Sm5OWnF0dHRETDYxOGlualBZTG01WlFvNGNtcERIcHNranN4a0hQcGpUV0tCU3FoNEEwUHk4djJrblNnVXA5c3lhaXBqeFRxd2hjTTN3?oc=5"
+    },
+    {
+      "category": "tech",
+      "title": "數學家和AI聯手，解開167年難題！Claude參與的黎曼猜想證明，跟你有什麼關係？ - 數位時代",
+      "source": "數位時代",
+      "pub_date": "Fri, 01 Jan 2027 06:27:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBfUzYyX1BKamxDZG4xMEFoaUhEeW9UZWZQUU96N2hJa2k4VGhzcVVmVU56akstLWxpMy1VeWV0cGpSZXF4NjROaFBjUHN5QkNfWlBTd3lJOFZkTzhhNWpXWC1UcGkxUlVrMEh1aHU2WVdaVDBDZlRSMGp3?oc=5"
     },
     {
       "category": "tech",
       "title": "成長津貼1/4開放線上申請！從出生領到18歲「至少108萬」，領取資格、分流日期一次看 - 數位時代",
       "source": "數位時代",
-      "pub_date": "Fri, 01 Jan 2027 00:01:09 GMT",
+      "pub_date": "Fri, 01 Jan 2027 06:04:03 GMT",
       "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1wbU04YnZ4UktQeXI1RzFfckd0Z2sxMk02czBBTEtOU3F4ek1ON1NpQjdHSGZZTEtWbWJFUzRaelRfMW91aDJvbDdpZkVYSDU1ZUE2MWM5SGxMTG9VQjNaTlcwcEctVk9pbmFnUGdxQlI4XzBKN1lpTU9JVkI?oc=5"
     },
     {
       "category": "tech",
-      "title": "從事後賣商品到事前顧健康！萬達寵物打造 AI 平台，把結帳、認養到捐贈串起毛孩友善環境 - 數位時代",
+      "title": "24 小時無人場館如何運作？松崗國際興業建置 AI 智慧陪練新商模，讓高爾夫運動向下紮根 - 數位時代",
       "source": "數位時代",
-      "pub_date": "Fri, 01 Jan 2027 00:00:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1SSVh4Z25ZYlJmcU5wODRnSDJYLWYtTlNXeTdLM3FUaTF4NWZIUlJOR0s4TEYyUTd4TEJ5TzRiUkdOMUlPSHR0N09HOExJTUFwQlBpRmdVRGVrV0Z1cmc?oc=5"
-    },
-    {
-      "category": "finance",
-      "title": "美股2026年封關收黑 標普創85年來首見連跌4個月紀錄 - Yahoo股市",
-      "source": "Yahoo股市",
-      "pub_date": "Thu, 31 Dec 2026 22:40:12 GMT",
-      "link": "https://news.google.com/rss/articles/CBMi1gJBVV95cUxORm9OWTlmRVZkekdCQk9EbmQ2YmFMU1BENGFJeTJySURoVkh5N2JnZFRnckdJRU1TUXNmakxvOVdWd0NHcjExcHRKd0tobEhoVHJ2Mzk0RnNHaU8xT0pDZnlfNTVMRnRYRHg1OFplb2UtdGdzR0g0YXJnQUNSZDBJVW8wYWk0aEtJOEVBSDBTNnFLbFNvVXNocmZROFhVX3VoS19IVC0xc0RDaktvczRSY1BtMGk4LVJadXpucjZ2WWd2NnRQcHhRcHQzV0NGWWJrWmpISEhMTnpoS1IwWDZMRmVqb19uWFUtZGtxZVNzc19OUVhIV0UtSWdxSDhfMUw2RHJfZlp6Rk9OYjJ0cWhJV1p5cXZEQWI0MGYwNFAtSDY3a25haFE1dFg3cWo2U1hpWmUzNTlTR2JVVThlc0lyXzk5MDMwVXBzZUFXUDRmX2VnR3pIaEE?oc=5"
+      "pub_date": "Fri, 01 Jan 2027 06:00:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBUaDVmVXBsWERhZXh0OTBOUVp0WjFtZkczMFR5X0JUN2QyWjFPaG4zSmxuQXBQTGpvZ1l6clJUakNlWllVQWl1WTNBZ1ZRSmZfYTdSVENsdzhlNW1OZVE?oc=5"
     },
     {
       "category": "tech",
-      "title": "跨年夜北部轉雨！元旦冷氣團南下，苗栗以北局部恐現10度以下低溫 - 數位時代",
+      "title": "菲爾茲獎數學家示警AI答案跑太快！當人類來不及理解，還能做什麼？ - 數位時代",
       "source": "數位時代",
-      "pub_date": "Thu, 31 Dec 2026 21:38:28 GMT",
-      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQZ2RqUkpyOFQ5Q2VFTzl5QmJuckZaaUVFSFJxU0Mxdk5DT3R6QTFKTTJPYTVibGVTZTBXcGV6bjFBTHVpX2VJUXBoQzRLUnBQZXVhUy1JZXFlcmVKWFdyTHBWZTBWbUZMQmhCVnRJaG9Ma0tISTczNzZUNS1wWk40bkVFcUloZHFh?oc=5"
-    },
-    {
-      "category": "finance",
-      "title": "川普簽署「豪豬法案」》王鴻薇：觀察140億美元軍售能否放行 賴總統能否過境 - Yahoo股市",
-      "source": "Yahoo股市",
-      "pub_date": "Thu, 31 Dec 2026 21:30:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMiugNBVV95cUxOcVFtV3VpYzVGUTgtTmZDNUsxaDJ3MjN2S01uMzc4YkdwSVJtRGcwOUF3UkZiS0RCSTNlMThNR19DUTQ1X3hFSkRiSVZRQTBIRW9hZkxzci1tUjBPTU43RkFvT3RmRjk3UHNfVlgycmh2NVVDVnJyaUZpbml0bXZObkVTOW1zM3JJLXljQWdPQ0tVcXBWNWpmUWlrSE1tVHNtRHJxUmRYMnMydElWYnR1c1JmZWRkS281MWVyYUNUZHhqYmd3REw4ZWZ6OTFlUk16Q1hGdGlPSGo5RVAyQ090TGNZTGVnRnZrRkUwWDR4eTQ1QVB0V1psbEZlTl9ENmVMWmQ5ZmVKZXByNXlMX3ZhazhpUlM4Um9xNGR4aDlUUUY1S0tPc3JHaWtwOEdDekdsRW5JN3pQTlpfV3ZJV3VDR1NxWFRjcTBOcEdpeWF0bS01LU1lUGRtRm5JRlh1WEZrUlVldjdNamlyUkpHNGpiS1pJSC1nb1R1THJETmk5OUo2anplYzUyRHp0VUtFUG9BS0NPX3VFNU5NZFZGUDJ6ZF9OSjVLZVFwVWd5YkUtQWtqR2dUX1NqMmZB?oc=5"
+      "pub_date": "Fri, 01 Jan 2027 05:56:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQSVRuQi1LeDV0TlZUTHpkbFBKQndsMlFJZG1TTE1NdHlRV0EwamRzZ3pKNU9IbnZOMVRRb2M2OW8wdzBUOFhHLXNJWmJidk96UU5kNFhtejVBZ2E5TlNsZ3ZETDVLZEc2Zk0wcjZDZVhkQXhqclFUX2ZPelp6ODJhazRDajVLNGZNbERMZ1JDV01SbUd4Qmc?oc=5"
     },
     {
       "category": "tech",
-      "title": "台達電創辦人鄭崇華辭世！掌舵41年不居功，「一個人要曉得何時下台」 - 數位時代",
+      "title": "30 分鐘測出體態與肌力！艾克索精準健康用 AI 運動科技打造「一檢二詢三處理」創新服務 - 數位時代",
       "source": "數位時代",
-      "pub_date": "Thu, 31 Dec 2026 18:31:37 GMT",
-      "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPdGpGdm9mOFpGMTVleGp5NktacmUxajg1OUtPM2IzbzZOdDJFRS0ySjhxYU44UzNZTjNCem9KNXBQREQtQTJULU9xZDFmWkRKMlhlZ21uQnVEZnhmUHhfckhUWVFycEh1c3NOMUliUFVib0VLY2F2ZHlzbFg4NENZX0VB?oc=5"
-    },
-    {
-      "category": "finance",
-      "title": "驗孕棒也能玩《俠盜獵車手 VI》？玩家改裝超微型螢幕實測通緝任務 - Yahoo股市",
-      "source": "Yahoo股市",
-      "pub_date": "Thu, 31 Dec 2026 18:27:26 GMT",
-      "link": "https://news.google.com/rss/articles/CBMimgNBVV95cUxNNEtTUHJ4c1k4MFZwWmd3Y2o4Ti1OZ2JkNlM1UEFBTFlPTU1XWm85V3lOdkNZMDBGZmxCSzA3M3M3VmZJcDZKbExqS3hGQTJtUk1GeUVjZDZBWHdZUDVzZTg2c21vTVBHYzJpNEdMeG1wTV9vT1p5Q2tnUFFUek11RExmUG8tYWxlOXVDZTlZX1hfT2lES1VmNnNERUJqLXc1R1pXTndGLU9NTDgyN2NWOU8wM1Q4M19oeWpUaEZTblRBRDZERUk3X2c1Rk5hSVIxdjBiR1dheExMTmJ1MkttMUlFTTBIQ2lOck1DZ3dSZVV1eU1vMHpsUV8tTWRQRzRxU3p5WXVMOVpLWUc3Mk5OWHJITmtBXy0zaF9uMUJubmdHQzlfYnJFMTZveTBUeWhsSU1qc1FuenA5QklnNHdZUEFnSDZra3NEb0hZaXJvZzhZSmJSQWlwNUVqckJfSFNwWTZManM2SUZNSldMQXdSNjlyZ2RwZnExaXVxclZxTElDVGtsWGw4YjFIQnB3anI5S05FMjI5UXlRdw?oc=5"
+      "pub_date": "Fri, 01 Jan 2027 04:00:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5ZMjF4bnFidTBEYmNyd0NEZEdxYXNWeG1vWWNZMGZpbG5xSVZZMFVXWkh0dlNFNUtteFFRT1h4Sk81X05qeEcxWm1Fa2RWSWxQVTJUd2lRTnpTd3FpeWc?oc=5"
     },
     {
       "category": "tech",
-      "title": "黑膠、有線耳機、智障手機⋯5種過時科技逆勢翻紅！為何年輕人願意花錢買「不方便」？ - 數位時代",
+      "title": "0056配息沒縮水！2027第一季照配1.72元，月領1萬要買幾張？ - 數位時代",
       "source": "數位時代",
-      "pub_date": "Thu, 31 Dec 2026 18:11:02 GMT",
-      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOa0h5NGZHR2dwTjhlSzVsdldUV2JoUHlXX3lNUVVjTE0tYThpa3VzZ2s3WkVZTWlGc0JNaXpjcUtjcVdGWEV5aXZWbjRTUFJGY1BGcEVJbzRlSGFfVGotajZBYXI1SXpUWXdSMjVUT3l6dS00eHJSSEFLbktDQjhfVkRJdTdMWkFPaUZKbk9LOA?oc=5"
-    },
-    {
-      "category": "finance",
-      "title": "台股封關日焦點出爐！華邦電遭賣壓摜跌仍獲自營商敲進79萬張奪冠「這檔」跨足氫能巴士領域添想像 - Yahoo股市",
-      "source": "Yahoo股市",
-      "pub_date": "Thu, 31 Dec 2026 14:20:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMizgRBVV95cUxOVzZmNm90R1IyeTBibG1oSmxiQjVzS1kxY0NyZmVWUVV1SnhRWkRPNHE2bUtNa29hblhJRjBZdGNCRFNUTTc4dElIQ095XzEtSFI4alMxOWRPYU9FX2lKUnlhZ2tvampoOFdQWEFRWldrNURON0JGUkVxYms0WXNEWTh2THA0SzBPZThFZ244OHI5ZnZSUDhLV3JTdEtkX3VDdmRzcHU5N1o3RjE3dDU2M0tmQ01CaFdjYzBOSHV5UnhaUk1QREZubHVoQlBMaGtac1dFclhYMjl5R05uVEVXYzF3X1BwdlRZM2x1WnlVMm9iOWI3YnRod3RUejdYZDEzN1BUQ0hGNHlyRmNHcnNCa0RMcmU5X0c1azV4alZ5NmFmWWdtdVBneVM2Ulk5RVJldlU4cEtybHJqTmY4VUVPa09vX2ZZWlhIZlFJd1BpMHJJREJTT1pLQlBkdFZ4NkRnbkRPV3YzT3VkYzdiMWNyMVY2WGw5eEx3WEZULS1BWDNpNUJhVjVhc0lsZkFqNWEtazQ1MlA0bnVhcDRZSGdJWlJ3Vk9IM2lxZV9FNEtuWFhJVUx2dHdfbWhNMVRlOFJuUkxCbFlaY2Z2b1laMTZ3QkpVdGRaX3NpYjdOaWlTTl8wekpFMWxqNEdNNmc1Zy16NkMyRHFKWl9mWEhrcmliY05PQU5PVGlKTFZ2ZVdqX3hhZWxPRWVlYXlJNGpkdTQ1S3Z1ZGV3bFJwOGUwc2VSZV9hVkw4OHZjdXBxV1lnS1BLMjhrSnBwREtTNXZ4QQ?oc=5"
-    },
-    {
-      "category": "finance",
-      "title": "【公告】威力先進於12月31日登錄創櫃板 - Yahoo股市",
-      "source": "Yahoo股市",
-      "pub_date": "Thu, 31 Dec 2026 13:51:48 GMT",
-      "link": "https://news.google.com/rss/articles/CBMiigJBVV95cUxOcjNSdzBxWVFzSmVJOVBWdlF3UEM2SjZkZDJnS1RmR0xaVkxFcTUyMUFPcG9QeEEtZ3JnR01VbWh4clNFSmRPekZZWnVMMlNURkw0cU5HUVViNmxhTHVlcGFNS3R6YkxJUF9PQzlWUVV3UW1HZzh3UHFIUVBOOXd3d0hsSTdSdWh4X2VCWFVBdkxHdlBDOHBHRXpaMlNucndKOGR6NDMwdTAwNml1VE1MTlJzQlBzY2JSZFFJTDBLVGlPTDFWNTRzSm5EekkzUy0xUWRtcWlzR3RXZG1YeG5oVjN2QUR3OC11c2pBcWRaTjJjUTZyVmhWS3M1Z0hjWDcxUzhoUWdsRnV4Zw?oc=5"
+      "pub_date": "Fri, 01 Jan 2027 03:37:26 GMT",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE8wUUpyRk15TWJ2WDl0c1ROelFXZjlCUzNvQkk1Z2UzSWNpbllXbFpLLU5VTlloMHZmQ1pWY1BLWUdXVVJpa29pbi1OejlzNEVsdnd4VG1sd05fa3BjSURzLXFyblNMcUlfYmxHMw?oc=5"
     }
   ]
 }
